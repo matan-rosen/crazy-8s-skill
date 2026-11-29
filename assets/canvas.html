@@ -252,6 +252,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     card.stage = stage;
   }
 
+  const isTextEntry = el => !!el && el.matches && el.matches('textarea, select, [contenteditable]:not([contenteditable="false"]), input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"])');
+
   function makeCtx(card, signal) {
     const cursor = card.cursor;
     const speed = reduced ? 0.25 : 1;
@@ -289,7 +291,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         el.classList.add("is-active");
         await wait(120);
         el.classList.remove("is-active");
-        if (typeof el.focus === "function") el.focus({ preventScroll: true });
+        if (isTextEntry(el)) el.focus({ preventScroll: true });
         el.click();
         await wait(150);
         return el;
@@ -352,6 +354,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     }
     if (ctrl.signal.aborted) return;
     card.cursor.classList.remove("is-on");
+    const focused = card.root.activeElement;
+    if (focused && !isTextEntry(focused)) focused.blur();
     if (loop) {
       try { await sleep(reduced ? 600 : 1400, ctrl.signal); } catch { return; }
       if (loop && card.ctrl === ctrl) return run(card);
