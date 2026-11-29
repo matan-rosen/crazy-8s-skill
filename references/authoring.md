@@ -127,4 +127,4 @@ These are decided. Keep them when editing the shell, and don't rebuild them per 
 - **Play all and Loop.** Play all runs every demo; Loop replays them until it's turned off. Both hide when no option has a demo.
 - **Cards.** Number, name, an optional tag, a replay button (or "No motion"), one line, 2 pros (+) and 2 cons (−). Cards in a row share one height. Names stay on one line and truncate, with the full name on hover.
 - **Click to play.** Clicking an idle preview plays its demo with a fake cursor; the preview ignores the pointer while playing and is live afterward.
-- **Footer.** "Stay creative, believe in your craft." over the credit "Crazy 8s skill by Matan Rosen", which links to the author's LinkedIn. It stays on every canvas.
+- **Footer.** "Stay creative, believe in your craft." over the credit "Crazy 8s skill by Matan Rosen" (linking to the author's LinkedIn) and "Get the skill on GitHub" (linking to the skill's repo). It stays on every canvas.
