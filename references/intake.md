@@ -1,0 +1,55 @@
+# Intake
+
+Five questions, asked **one at a time**, each with 2–4 options. Wait for each answer before writing the next question: an answer often changes what the next one should offer.
+
+Use the host's question tool (in Claude Code, `AskUserQuestion` with one question per call). Without one, ask in chat with numbered options and "or tell me something else".
+
+## Writing the options
+
+Every question and every option is written for the challenge on the table. Options come from what you already know: the conversation, the code, the screen. Generic options ("Power users", "Mobile") are a sign you skipped reading.
+
+- Put your best guess first and mark it "(Recommended)".
+- Give each option a one-line description that says what choosing it changes in the 8 solutions.
+- When the conversation already answers a question, turn it into a confirmation: the known answer as the first option, one or two plausible corrections after it.
+
+## The five questions
+
+### 1. The original
+
+What exists today, and where it lives. Options name the concrete candidates you found: the file path of the component, the route of the page, the Figma frame, "the screenshot above", or "nothing yet, start from a baseline". If the type (component, layout or page) is ambiguous, let the options settle it ("Just the search field" vs "The whole filter bar").
+
+*Example, for a search box:* "Which search box are we exploring?" → `components/search-box` (the one in progress) · the older search field used in tables · the global search in the top bar.
+
+### 2. The user and the value
+
+Who uses it, and what they must still get out of it whichever solution wins. This answer is the fixed point of every option. Options are value statements specific to the challenge, not personas.
+
+*Example:* "What must every option keep for the user?" → find a row in a long table in seconds · narrow results without leaving the page · see what they're filtering by at a glance.
+
+### 3. Fixed and free
+
+What may not change, and what is open. Options are real constraints you saw: the space it has to fit, the data available, the platform, an API that can't move, the design system's existing components.
+
+*Example:* "What has to stay as is?" → fits the current 40px toolbar slot · same filtering API, UI is free · nothing, the whole pattern is open.
+
+### 4. The range
+
+How far the 7 new options may travel from the original. Options are phrased with this challenge's own extremes.
+
+*Example:* "How wild should the 8 be?" → refinements of a text field (shape, chips, suggestions) · a mix, up to replacing typing with picking · anything that finds the row, including no search field at all.
+
+### 5. Fidelity
+
+How finished the 8 previews should look, traded against how long the run takes. This is the one question with fixed options. Only the descriptions change: name what this challenge's previews would actually contain at each level.
+
+- **High fidelity (Recommended)**: the real product. Real tokens, icons, states and content, scripted demos, and previews you can use after the demo. Takes the longest.
+- **Mid fidelity**: real fonts, spacing and layout in grayscale with one accent, simple demos. About half the time.
+- **Low fidelity**: wireframe boxes and labels, one-step demos or none. Fastest; good for comparing ideas before investing in any.
+
+*Example:* "How finished should the 8 Searchbox previews be?" → High: the real md field with focus ring, spinner, × and a live list · Mid: grayscale field and list, typing demos · Low: boxes and labels, the idea only.
+
+What each level means in practice is in [fidelity.md](fidelity.md).
+
+## Done when
+
+You hold five answers and can say, in one sentence each: what the original is, the value every option keeps, what's fixed, how far to go, and at what fidelity.

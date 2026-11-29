@@ -1,0 +1,130 @@
+# Authoring the canvas
+
+`assets/canvas.html` is a finished shell: header, controls, grid, cards, theme, sizes, demo runner. Copy it and fill four marked places. Leave the shell's own styles, script and credit footer as they are: every canvas looks the same so the solutions are the only thing that varies.
+
+## 1. `<title>`
+
+Two to four words naming the challenge: `Search box crazy 8s`.
+
+## 2. `<!-- C8:FONTS -->`
+
+The product's font as a Google Fonts `<link>`, when it has one there. Fonts loaded on the page are available inside every preview.
+
+## 3. `<template id="c8-design">` — the design stylesheet
+
+Replace its `<style>` with the product's tokens and base styles. It is cloned into every preview's shadow root, so it reaches nothing outside the previews and the shell reaches nothing inside them.
+
+- Light tokens on `:host`, dark tokens on `:host([data-theme="dark"])`. The shell sets `data-theme` on every preview.
+- Set `--stage-bg` in both: the surface the design sits on (the app's page background, or the panel the component lives in).
+- Base type: `.c8-stage { font-family: …; color: …; font-size: … }`. Every preview's markup sits inside `.c8-stage`.
+- Shared component styles (a button, an input, a badge used by several options) go here once, not in each option.
+
+## 4. Options — `<template id="opt-N">` + `C8.option()`
+
+Each option is a template placed at `<!-- C8:OPTIONS -->` and a registration in the `C8:DATA` script.
+
+```html
+<template id="opt-3">
+  <style>
+    .chips { display: flex; gap: var(--space-1); }
+  </style>
+  <div class="chips">…</div>
+</template>
+```
+
+Option styles are scoped to that preview, so plain class names are safe. Live behavior (filtering as you type, opening a menu on click) is ordinary script inside `setup`; use real event listeners so the preview works by hand after the demo.
+
+```js
+C8.init({
+  title: "Search box",
+  kind: "Component",                     // Component · Layout · Page
+  description: "The search field used above tables and in pickers.",
+  value: "Find a row in a long table in seconds.",
+  stage: { height: 220 },                // components: height only; layouts and pages add width
+});
+
+C8.option({
+  n: 3,
+  name: "Inline chips",
+  description: "Each term you type becomes a removable chip, so the filter stays readable.",
+  pros: ["Shows every active filter at a glance", "Easy to undo one term"],
+  cons: ["Grows wide with many terms", "Needs a delimiter users must learn"],
+  stage: { height: 260 },                // optional per-option override
+  setup(root) {
+    const input = root.querySelector("input");
+    input.addEventListener("keydown", e => { /* make it work by hand */ });
+  },
+  async demo(ctx) {
+    await ctx.click("input");
+    await ctx.type("input", "payments");
+    await ctx.key("input", "Enter");
+    await ctx.wait(600);
+  },
+});
+```
+
+`n` is the number on the card and `opt-N` the template it reads.
+
+Omit `demo` for an option that has nothing to animate: the card shows "No motion" and the preview is simply live.
+
+## The demo contract
+
+Each run replaces the preview with a fresh shadow root built from its template, runs `setup` on it, then calls `demo(ctx)`. That rebuild is the reset, so a demo never cleans up after itself, and listeners `setup` adds to `root` never pile up across replays.
+
+While a demo plays, the preview ignores the pointer. When it ends the preview stays live: the viewer can click and type in it. The replay button and **Play all** rebuild and run it again; **Loop** repeats it.
+
+`ctx` helpers. Targets are a CSS selector inside the preview or an element.
+
+| Helper | Does |
+|---|---|
+| `ctx.wait(ms)` | Pause. Every pause goes through this so stop, replay and reduced motion work. |
+| `ctx.moveTo(t)` | Glide the fake cursor to the element's center. |
+| `ctx.click(t)` | Move there, show a press ripple, add `.is-active` briefly, focus it, fire a real `click`. |
+| `ctx.hover(t, on = true)` | Move there and toggle `.is-hover`. |
+| `ctx.type(t, text, delay = 70)` | Focus and type character by character, firing real `input` events. |
+| `ctx.clear(t)` | Empty an input, firing `input`. |
+| `ctx.key(t, key, init)` | Fire `keydown` and `keyup` (`"Enter"`, `"ArrowDown"`, `"Escape"`, `{ metaKey: true }`). |
+| `ctx.$(sel)`, `ctx.$$(sel)` | Query inside the preview. |
+| `ctx.hideCursor()` | Hide the fake cursor, for moments the system acts on its own. |
+
+Synthetic events can't trigger `:hover` and `:active`, so style `.is-hover` and `.is-active` together with the real pseudo-classes:
+
+```css
+.btn:hover, .btn.is-hover { … }
+.btn:active, .btn.is-active { … }
+```
+
+Drive the demo through the same listeners a person would trigger: click and type into the real controls instead of toggling end states directly. That way the demo proves the preview works by hand.
+
+Good demos are 3–8 seconds, show the one moment that makes the option different, and end on its best state.
+
+## More options
+
+Follow-up batches go into the same file, after the last option, as one continuous list: no headings, dividers or round labels. Numbering runs on (9–16, then 17–24, and so on). The favorite is already on the canvas, so each batch is 8 new options. `tag` puts a small muted label next to the name saying where an option came from: `"From #8"`, or `"From #4 + #7"` for a combination.
+
+```js
+C8.option({ n: 9, name: "Cycle matches", tag: "From #8", … });
+```
+
+When a batch reuses the favorite's behavior, lift the favorite's `setup` into a shared helper in the `C8:DATA` script and build the new options on it, so they behave exactly like the favorite except for what they change.
+
+## Stage sizes
+
+`stage` sets the preview's size in px, at x1.
+
+- **Components: height only**, `{ height: 320 }`. The preview always renders at true size and its width follows the card, so resizing the window reflows the component instead of scaling it. Build component markup to stretch (`width: 100%`, flex), as it would in a real container. Leave enough height for overlays such as a dropdown.
+- **Layouts and pages: width and height**, usually `{ width: 1280, height: 800 }`. A fixed width keeps the product's real viewport, so the preview scales down to fit the card.
+
+## What the shell already does
+
+These are decided. Keep them when editing the shell, and don't rebuild them per canvas.
+
+- **Blank canvas.** Neutral grays in the shell's own system font, with no brand. Only the previews carry a design.
+- **Header.** Kicker "Crazy 8s · <kind>", the challenge title, a one-paragraph description, and "Every option keeps:" followed by the value from intake.
+- **Sticky control bar.** Theme, size, Loop and Play all stay pinned while scrolling. Once the header scrolls away, the bar shows "Crazy 8s - <title>" on its left; on phone widths it shows only the controls.
+- **Theme.** A Light / Dark segmented control. It starts on the device theme and follows it until the viewer picks one.
+- **Size.** x1 / x2 / x3 segmented control. It draws previews at 1×, 2× or 3× and sets the minimum card width (360px, 640px, full width), so columns drop early as the window narrows.
+- **Play all and Loop.** Play all runs every demo; Loop replays them until it's turned off. Both hide when no option has a demo.
+- **Cards.** Number, name, an optional tag, a replay button (or "No motion"), one line, 2 pros (+) and 2 cons (−). Cards in a row share one height. Names stay on one line and truncate, with the full name on hover.
+- **Click to play.** Clicking an idle preview plays its demo with a fake cursor; the preview ignores the pointer while playing and is live afterward.
+- **Footer.** "Stay creative, believe in your craft." over the credit "Crazy 8s skill by Matan Rosen", which links to the author's LinkedIn. It stays on every canvas.
