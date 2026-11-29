@@ -1,0 +1,47 @@
+# Divergence
+
+Crazy 8s fails one way above all: eight restyles of one idea. Spread is the whole point, so plan it before building anything.
+
+## The axes
+
+A solution's **move** is where it sits on these axes. Different moves, not different paint.
+
+| Axis | Ends of the range, for example |
+|---|---|
+| Interaction model | type · pick from a list · drag · toggle · step through · ask in words · do nothing (automatic) |
+| Disclosure | everything visible · on hover · on demand · progressive, step by step · only when relevant |
+| Placement | inline · overlay (popover, modal, drawer) · dedicated page · ambient (toolbar, edge, status) |
+| Density | one value · summary · full detail |
+| Input | keyboard · pointer · shortcut · voice or natural language · none |
+| Who acts | user does it · system suggests · system does it and the user reviews |
+| Time | before the task · during · after (undo, history) |
+| Representation | text · icons · chips and tokens · visual (chart, map, color) · spatial position |
+
+## The plan
+
+Write 8 one-liners before any code:
+
+1. **Original** (or **Baseline** when nothing exists: the most conventional, expected solution).
+2–8. Seven new moves.
+
+### Spread check
+
+- Each new option changes **at least two axes** from the original.
+- No two new options share the same **primary** axis value. Two "overlay" options are allowed only if they differ on interaction model and who acts.
+- At least one option changes **function**, not just UI: it reaches the value by a different route (the system does it, the task is removed, it moves earlier or later in the flow).
+- Every option still delivers the value from intake. Name how, in a few words, next to each one-liner.
+- The range answer from intake sets the spread: "refinements" keeps all 8 recognizable as the same component; "anything" needs at least two options a stakeholder would call surprising.
+
+Swap any option that fails, then re-run the check.
+
+Restyles (color, radius, shadow, font only) never count as a new move. Fold a good visual idea into whichever option it suits.
+
+## More options on a favorite
+
+The favorite stays where it is on the canvas. The next 8 new options:
+
+- keep the favorite's **primary** move (the axis that made it the favorite);
+- vary its secondary axes, edge cases, states and details: empty, error, many items, first-time use, touch, keyboard path;
+- may borrow the strongest part of another option on the canvas ("#4 with #7's suggestions").
+
+The spread check still applies, measured against the favorite instead of the original. When the user asks to combine two options, the 8 explore different mixes of the two, each tagged with both numbers.
