@@ -5,7 +5,7 @@ description: Crazy 8s design exploration — turns a design challenge (a compone
 
 # Crazy 8s
 
-One run produces one canvas: the original plus 7 solutions that are different in kind (different UI, or different behavior) while giving the end user the same value. Every preview is rendered at the fidelity the user picked, demos itself on click, and is then live to try. The canvas around the previews is a blank, quiet shell; the solutions are the only thing with a design.
+One run produces one canvas: the original plus 7 solutions that are different in kind (different UI, or different behavior) while giving the end user the same value. Every preview is rendered at the fidelity the user picked and is live to try; when the user wants demos, it also plays a scripted demo on click. The canvas around the previews is a blank, quiet shell; the solutions are the only thing with a design.
 
 The original is always #1. When nothing exists yet, #1 is a conventional **Baseline**: the most standard, expected solution. The canvas's fixed behavior (theme, sizes, sticky controls, cards, footer) is listed under "What the shell already does" in [references/authoring.md](references/authoring.md).
 
@@ -19,11 +19,11 @@ Classify it as **component**, **layout** or **page**. It sets the stage size and
 
 Done when you can state the challenge in one sentence and its type.
 
-## 2. Intake: five questions, one at a time
+## 2. Intake: six questions, one at a time
 
-Follow [references/intake.md](references/intake.md). Five questions, each asked on its own with options written for *this* challenge, never a generic questionnaire.
+Follow [references/intake.md](references/intake.md). Six questions, each asked on its own with options written for *this* challenge, never a generic questionnaire.
 
-Done when you hold five answers: the original, the user's value, what's fixed versus free, the range, and the fidelity.
+Done when you hold six answers: the original, the user's value, what's fixed versus free, the range, the fidelity, and whether to build demos.
 
 ## 3. Ground it in the real product
 
@@ -45,18 +45,18 @@ Done when 8 concepts pass the spread check and every one still delivers the valu
 
 ## 5. Build the canvas
 
-Copy [assets/canvas.html](assets/canvas.html) to the output (the host's scratchpad if it has one, otherwise `./crazy-8s/<challenge-slug>.html`) and fill it as [references/authoring.md](references/authoring.md) describes: the design stylesheet, one `<template>` and one `C8.option()` per solution, a scripted demo for each.
+Copy [assets/canvas.html](assets/canvas.html) to the output (the host's scratchpad if it has one, otherwise `./crazy-8s/<challenge-slug>.html`) and fill it as [references/authoring.md](references/authoring.md) describes: the design stylesheet, one `<template>` and one `C8.option()` per solution, and a scripted demo for each when the user asked for demos.
 
 Per option card:
 - **Number and name**: a short, memorable name for the move ("Inline chips", "Command palette"), never "Option 3".
 - **One line**: what it does differently, in plain words.
 - **2 pros, 2 cons**: concrete and specific to this option, about what the user gains or pays (speed, clarity, discoverability, space, effort to build). "Clean look" and "modern" are not pros.
 
-Done when all 8 previews render at the chosen fidelity and every demo plays through without console errors.
+Done when all 8 previews render at the chosen fidelity, work by hand, and every demo (if any) plays through without console errors.
 
 ## 6. Check it, then show it
 
-When a browser tool is available, open the file, read the console, press **Play all**, toggle dark mode and each size, and look at a screenshot. Fix what breaks.
+When a browser tool is available, open the file, read the console, press **Play all** when there are demos, try a few previews by hand, toggle dark mode and each size, and look at a screenshot. Fix what breaks.
 
 Then publish it as an Artifact when the host has the Artifact tool, following the host's own artifact rules. The Artifact host wraps pages in its own document, so publish a copy with the `<!doctype>`, `<html>`, `<head>` and `<body>` tags removed (their contents stay). Without the Artifact tool, hand over the HTML file path and open it if you can.
 
