@@ -13,11 +13,10 @@ The canvas has a light/dark switch, x1 / x2 / x3 sizes, Play all and Loop. When 
 
 ## Install
 
-Copy the `crazy-8s` folder into your skills folder:
+Clone it into your Claude Code skills folder:
 
 ```bash
-git clone https://github.com/<owner>/<repo>.git
-cp -r <repo> ~/.claude/skills/crazy-8s
+git clone https://github.com/TBVTBV/crazy-8s-skill.git ~/.claude/skills/crazy-8s
 ```
 
 Then, in Claude Code, talk about the thing you're designing and say "crazy 8s".
