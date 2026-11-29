@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crazy 8s</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- C8:FONTS -->
+<style>
+:root {
+  --c8-bg: #fafafa;
+  --c8-card: #ffffff;
+  --c8-preview: #f4f4f5;
+  --c8-border: #e4e4e7;
+  --c8-text: #18181b;
+  --c8-muted: #71717a;
+  --c8-control: #f4f4f5;
+  --c8-control-on: #18181b;
+  --c8-control-on-text: #ffffff;
+  --c8-pro: #15803d;
+  --c8-con: #b91c1c;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c8-bg: #0b0b0c;
+    --c8-card: #141416;
+    --c8-preview: #1c1c1f;
+    --c8-border: #2a2a2e;
+    --c8-text: #f4f4f5;
+    --c8-muted: #a1a1aa;
+    --c8-control: #1f1f23;
+    --c8-control-on: #f4f4f5;
+    --c8-control-on-text: #18181b;
+    --c8-pro: #4ade80;
+    --c8-con: #f87171;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --c8-bg: #0b0b0c;
+  --c8-card: #141416;
+  --c8-preview: #1c1c1f;
+  --c8-border: #2a2a2e;
+  --c8-text: #f4f4f5;
+  --c8-muted: #a1a1aa;
+  --c8-control: #1f1f23;
+  --c8-control-on: #f4f4f5;
+  --c8-control-on-text: #18181b;
+  --c8-pro: #4ade80;
+  --c8-con: #f87171;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--c8-bg);
+  color: var(--c8-text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.c8-page { max-width: 1680px; margin: 0 auto; padding-block: 32px 20px; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.c8-head { margin-bottom: 8px; }
+.c8-intro { max-width: 760px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--c8-bg); }
+.c8-bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 12px; margin-bottom: 12px; background: var(--c8-bg); border-bottom: 1px solid transparent; transition: border-color .15s; }
+.c8-bar.is-stuck { border-bottom-color: var(--c8-border); }
+.c8-bar-title { flex: 1 1 160px; font-size: 14px; font-weight: 600; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .15s; }
+.c8-bar.is-stuck .c8-bar-title { opacity: 1; }
+.c8-kicker { font-size: 12px; color: var(--c8-muted); margin: 0 0 4px; }
+.c8-title { font-size: 22px; line-height: 1.3; font-weight: 600; margin: 0 0 6px; }
+.c8-desc { margin: 0; color: var(--c8-muted); }
+.c8-value { margin: 6px 0 0; }
+.c8-value b { font-weight: 600; }
+.c8-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.c8-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-size: 13px; color: var(--c8-muted); }
+.c8-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.c8-track { width: 30px; height: 18px; border-radius: 9px; background: var(--c8-border); position: relative; transition: background .15s; }
+.c8-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--c8-card); box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: transform .15s; }
+.c8-switch input:checked + .c8-track { background: var(--c8-control-on); }
+.c8-switch input:checked + .c8-track::after { transform: translateX(12px); }
+.c8-switch input:focus-visible + .c8-track { outline: 2px solid var(--c8-text); outline-offset: 2px; }
+.c8-seg { display: inline-flex; background: var(--c8-control); border-radius: 8px; padding: 2px; }
+.c8-seg button { border: 0; background: transparent; color: var(--c8-muted); font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+.c8-seg button[aria-pressed="true"] { background: var(--c8-card); color: var(--c8-text); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.c8-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; background: var(--c8-control-on); color: var(--c8-control-on-text); }
+.c8-btn svg { width: 12px; height: 12px; }
+.c8-btn:focus-visible, .c8-seg button:focus-visible, .c8-replay:focus-visible { outline: 2px solid var(--c8-text); outline-offset: 2px; }
+.c8-grid { --c8-min: 360px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--c8-min)), 1fr)); gap: 16px; align-items: stretch; }
+.c8-grid[data-scale="2"] { --c8-min: 640px; }
+.c8-grid[data-scale="3"] { --c8-min: 100%; }
+.c8-card { background: var(--c8-card); border: 1px solid var(--c8-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.c8-preview { position: relative; background: var(--c8-preview); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 16px; }
+.c8-host { display: block; flex: none; }
+.c8-card[data-state="idle"][data-demo] .c8-preview { cursor: pointer; }
+.c8-card[data-state="playing"] .c8-host { pointer-events: none; }
+.c8-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgb(0 0 0 / .72); color: #fff; opacity: 0; transition: opacity .15s; pointer-events: none; white-space: nowrap; }
+.c8-card[data-state="idle"][data-demo] .c8-preview:hover .c8-hint { opacity: 1; }
+.c8-cursor { position: absolute; left: 0; top: 0; width: 18px; height: 18px; pointer-events: none; opacity: 0; z-index: 5; transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1), opacity .2s; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .35)); }
+.c8-cursor.is-on { opacity: 1; }
+.c8-cursor::after { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: rgb(59 130 246 / .45); transform: scale(0); }
+.c8-cursor.is-press::after { animation: c8-press .35s ease-out; }
+@keyframes c8-press { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+.c8-body { flex: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.c8-name { display: flex; align-items: center; gap: 8px; }
+.c8-num { flex: none; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; background: var(--c8-control); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.c8-name h3 { font-size: 15px; font-weight: 600; margin: 0; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c8-tag { font-size: 12px; color: var(--c8-muted); }
+.c8-replay { flex: none; width: 26px; height: 26px; border: 0; border-radius: 6px; background: transparent; color: var(--c8-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.c8-replay:hover { background: var(--c8-control); color: var(--c8-text); }
+.c8-replay svg { width: 14px; height: 14px; }
+.c8-line { margin: 0; color: var(--c8-muted); }
+.c8-pc { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.c8-pc li { display: flex; gap: 8px; }
+.c8-pc li::before { flex: none; width: 12px; font-weight: 700; text-align: center; }
+.c8-pc .pro::before { content: "+"; color: var(--c8-pro); }
+.c8-pc .con::before { content: "\2212"; color: var(--c8-con); }
+.c8-error { color: var(--c8-con); font-size: 13px; padding: 16px; }
+.c8-foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--c8-border); font-size: 12px; color: var(--c8-muted); text-align: center; }
+.c8-foot p { margin: 0; }
+.c8-foot .c8-sign { font-size: 14px; color: var(--c8-text); margin-bottom: 4px; }
+.c8-foot a { color: var(--c8-text); text-underline-offset: 2px; }
+.c8-foot a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 640px) {
+  .c8-page { padding-block: 24px 16px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .c8-bar-title { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .c8-cursor { transition: opacity .2s; } }
+</style>
+</head>
+<body>
+<div class="c8-page">
+  <header class="c8-head">
+    <div class="c8-intro">
+      <p class="c8-kicker" id="c8-kicker">Crazy 8s</p>
+      <h1 class="c8-title" id="c8-title"></h1>
+      <p class="c8-desc" id="c8-desc"></p>
+      <p class="c8-value" id="c8-value" hidden><b>Every option keeps:</b> <span></span></p>
+    </div>
+  </header>
+  <div class="c8-bar" id="c8-bar">
+    <span class="c8-bar-title" id="c8-bar-title" aria-hidden="true"></span>
+    <div class="c8-controls">
+      <div class="c8-seg" role="group" aria-label="Theme" id="c8-theme">
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="c8-seg" role="group" aria-label="Size" id="c8-scale">
+        <button type="button" data-scale="1" aria-pressed="true">x1</button>
+        <button type="button" data-scale="2" aria-pressed="false">x2</button>
+        <button type="button" data-scale="3" aria-pressed="false">x3</button>
+      </div>
+      <label class="c8-switch" id="c8-loop-wrap"><input type="checkbox" id="c8-loop"><span class="c8-track"></span>Loop</label>
+      <button type="button" class="c8-btn" id="c8-play"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.8v8.4c0 .5.5.8.9.5l6.5-4.2c.4-.3.4-.8 0-1L3.9 1.3c-.4-.3-.9 0-.9.5Z"/></svg>Play all</button>
+    </div>
+  </div>
+  <main class="c8-grid" id="c8-grid" data-scale="1"></main>
+  <footer class="c8-foot">
+    <p class="c8-sign">Stay creative, believe in your craft.</p>
+    <p>Crazy 8s skill by <a href="https://www.linkedin.com/in/ux-ux/" target="_blank" rel="noopener noreferrer">Matan Rosen</a></p>
+  </footer>
+</div>
+
+<!-- C8:DESIGN — the product's tokens and base styles, injected into every preview. Light on :host, dark on :host([data-theme="dark"]). -->
+<template id="c8-design">
+<style>
+:host { --stage-bg: #ffffff; }
+:host([data-theme="dark"]) { --stage-bg: #111111; }
+</style>
+</template>
+
+<!-- C8:OPTIONS — one <template id="opt-N"> per option: its <style> and its markup. -->
+
+<script>
+(() => {
+  const CURSOR_SVG = '<svg viewBox="0 0 18 18" width="18" height="18"><path d="M2 1.5v13.2c0 .4.5.6.8.3l3.4-3.3 2.3 5.2c.1.3.5.4.8.3l1.7-.8c.3-.1.4-.5.3-.8L9 10.5h4.6c.4 0 .6-.5.3-.8L2.8 1.2c-.3-.3-.8-.1-.8.3Z" fill="#111" stroke="#fff" stroke-width="1.2"/></svg>';
+  const REPLAY_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg>';
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const config = { title: "", description: "", value: "", kind: "", stage: { height: 240 } };
+  const items = [];
+  const cards = [];
+  let scale = 1;
+  let loop = false;
+  let theme = null;
+
+  class Aborted extends Error {}
+
+  function sleep(ms, signal) {
+    return new Promise((resolve, reject) => {
+      if (signal.aborted) return reject(new Aborted());
+      const t = setTimeout(resolve, ms);
+      signal.addEventListener("abort", () => { clearTimeout(t); reject(new Aborted()); }, { once: true });
+    });
+  }
+
+  function effectiveTheme() {
+    return theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
+
+  function applyTheme() {
+    const t = effectiveTheme();
+    if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme;
+    document.querySelectorAll("#c8-theme button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === t)));
+    cards.forEach(c => c.host.setAttribute("data-theme", t));
+  }
+
+  function fit(card) {
+    const stage = { ...config.stage, ...card.opt.stage };
+    const avail = card.preview.clientWidth - 32;
+    if (stage.width) {
+      const z = Math.max(0.05, Math.min(scale, avail / stage.width));
+      card.host.style.zoom = z;
+      card.host.style.width = stage.width + "px";
+      card.preview.style.height = Math.round(stage.height * z + 32) + "px";
+    } else {
+      card.host.style.zoom = scale;
+      card.host.style.width = Math.floor(avail / scale) + "px";
+      card.preview.style.height = Math.round(stage.height * scale + 32) + "px";
+    }
+    card.host.style.height = stage.height + "px";
+  }
+
+  function build(card) {
+    const host = document.createElement("div");
+    host.className = "c8-host";
+    host.setAttribute("data-theme", effectiveTheme());
+    const root = host.attachShadow({ mode: "open" });
+    if (card.host) {
+      host.style.cssText = card.host.style.cssText;
+      card.host.replaceWith(host);
+    } else {
+      card.preview.prepend(host);
+    }
+    card.host = host;
+    card.root = root;
+    const design = document.getElementById("c8-design");
+    if (design) root.append(design.content.cloneNode(true));
+    const base = document.createElement("style");
+    base.textContent = ":host{all:initial;display:block;contain:layout paint;} .c8-stage{position:relative;width:100%;height:100%;overflow:hidden;background:var(--stage-bg);}";
+    root.prepend(base);
+    const stage = document.createElement("div");
+    stage.className = "c8-stage";
+    const tpl = document.getElementById(card.opt.template || "opt-" + card.opt.n);
+    if (tpl) {
+      const frag = tpl.content.cloneNode(true);
+      frag.querySelectorAll("style").forEach(s => root.append(s));
+      stage.append(frag);
+    } else {
+      stage.innerHTML = '<div class="c8-error" style="font:13px system-ui;color:#b91c1c;padding:16px">Missing &lt;template id="opt-' + card.opt.n + '"&gt;</div>';
+    }
+    root.append(stage);
+    card.stage = stage;
+  }
+
+  function makeCtx(card, signal) {
+    const cursor = card.cursor;
+    const speed = reduced ? 0.25 : 1;
+    const wait = ms => sleep(ms * speed, signal);
+    const resolve = target => typeof target === "string" ? card.root.querySelector(target) : target;
+    const moveTo = async target => {
+      const el = resolve(target);
+      if (!el) throw new Error("ctx: no element for " + target);
+      const p = card.preview.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      cursor.style.left = (r.left - p.left + r.width / 2) + "px";
+      cursor.style.top = (r.top - p.top + r.height / 2) + "px";
+      cursor.classList.add("is-on");
+      await wait(reduced ? 80 : 500);
+      return el;
+    };
+    const ctx = {
+      root: card.root,
+      stage: card.stage,
+      signal,
+      wait,
+      $: sel => card.root.querySelector(sel),
+      $$: sel => [...card.root.querySelectorAll(sel)],
+      moveTo,
+      async hover(target, on = true) {
+        const el = on ? await moveTo(target) : resolve(target);
+        el.classList.toggle("is-hover", on);
+        return el;
+      },
+      async click(target) {
+        const el = await moveTo(target);
+        cursor.classList.remove("is-press");
+        void cursor.offsetWidth;
+        cursor.classList.add("is-press");
+        el.classList.add("is-active");
+        await wait(120);
+        el.classList.remove("is-active");
+        if (typeof el.focus === "function") el.focus({ preventScroll: true });
+        el.click();
+        await wait(150);
+        return el;
+      },
+      async type(target, text, delay = 70) {
+        const el = resolve(target);
+        if (!el) throw new Error("ctx: no element for " + target);
+        el.focus({ preventScroll: true });
+        const editable = !("value" in el);
+        for (const ch of text) {
+          if (editable) el.textContent += ch; else el.value += ch;
+          el.dispatchEvent(new InputEvent("input", { bubbles: true, composed: true, data: ch, inputType: "insertText" }));
+          await wait(reduced ? 0 : delay);
+        }
+        return el;
+      },
+      async clear(target) {
+        const el = resolve(target);
+        if ("value" in el) el.value = ""; else el.textContent = "";
+        el.dispatchEvent(new InputEvent("input", { bubbles: true, composed: true, inputType: "deleteContentBackward" }));
+        return el;
+      },
+      async key(target, key, init = {}) {
+        const el = resolve(target);
+        el.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, composed: true, ...init }));
+        el.dispatchEvent(new KeyboardEvent("keyup", { key, bubbles: true, composed: true, ...init }));
+        await wait(120);
+        return el;
+      },
+      hideCursor() { cursor.classList.remove("is-on"); },
+    };
+    return ctx;
+  }
+
+  function setState(card, state) {
+    card.state = state;
+    card.el.dataset.state = state;
+  }
+
+  function stop(card) {
+    if (card.ctrl) card.ctrl.abort();
+    card.ctrl = null;
+    card.cursor.classList.remove("is-on");
+  }
+
+  async function run(card) {
+    if (!card.opt.demo) return;
+    stop(card);
+    build(card);
+    if (card.opt.setup) card.opt.setup(card.root);
+    const ctrl = new AbortController();
+    card.ctrl = ctrl;
+    setState(card, "playing");
+    try {
+      await sleep(250, ctrl.signal);
+      await card.opt.demo(makeCtx(card, ctrl.signal));
+      await sleep(400, ctrl.signal);
+    } catch (e) {
+      if (!(e instanceof Aborted)) console.error("Option " + card.opt.n + " demo:", e);
+    }
+    if (ctrl.signal.aborted) return;
+    card.cursor.classList.remove("is-on");
+    if (loop) {
+      try { await sleep(reduced ? 600 : 1400, ctrl.signal); } catch { return; }
+      if (loop && card.ctrl === ctrl) return run(card);
+    }
+    if (card.ctrl === ctrl) card.ctrl = null;
+    setState(card, "done");
+  }
+
+  function renderCard(opt) {
+    const el = document.createElement("article");
+    el.className = "c8-card";
+    el.id = "option-" + opt.n;
+    if (opt.demo) el.dataset.demo = "";
+    const preview = document.createElement("div");
+    preview.className = "c8-preview";
+    const cursor = document.createElement("div");
+    cursor.className = "c8-cursor";
+    cursor.innerHTML = CURSOR_SVG;
+    const hint = document.createElement("div");
+    hint.className = "c8-hint";
+    hint.textContent = "Click to play";
+    preview.append(cursor, hint);
+
+    const body = document.createElement("div");
+    body.className = "c8-body";
+    const name = document.createElement("div");
+    name.className = "c8-name";
+    const num = document.createElement("span");
+    num.className = "c8-num";
+    num.textContent = opt.n;
+    const h3 = document.createElement("h3");
+    h3.textContent = opt.name;
+    h3.addEventListener("mouseenter", () => {
+      if (h3.scrollWidth > h3.clientWidth) h3.title = opt.name; else h3.removeAttribute("title");
+    });
+    name.append(num, h3);
+    if (opt.tag) {
+      const tag = document.createElement("span");
+      tag.className = "c8-tag";
+      tag.textContent = opt.tag;
+      name.append(tag);
+    }
+    if (opt.demo) {
+      const replay = document.createElement("button");
+      replay.type = "button";
+      replay.className = "c8-replay";
+      replay.title = "Replay";
+      replay.setAttribute("aria-label", "Replay option " + opt.n);
+      replay.innerHTML = REPLAY_SVG;
+      name.append(replay);
+    } else {
+      const tag = document.createElement("span");
+      tag.className = "c8-tag";
+      tag.textContent = "No motion";
+      name.append(tag);
+    }
+    const line = document.createElement("p");
+    line.className = "c8-line";
+    line.textContent = opt.description;
+    const pc = document.createElement("ul");
+    pc.className = "c8-pc";
+    (opt.pros || []).forEach(t => { const li = document.createElement("li"); li.className = "pro"; li.textContent = t; pc.append(li); });
+    (opt.cons || []).forEach(t => { const li = document.createElement("li"); li.className = "con"; li.textContent = t; pc.append(li); });
+    body.append(name, line, pc);
+    el.append(preview, body);
+
+    const card = { opt, el, preview, host: null, root: null, cursor, state: "idle", ctrl: null, stage: null };
+    preview.addEventListener("click", () => { if (card.state === "idle") run(card); });
+    const replayBtn = el.querySelector(".c8-replay");
+    if (replayBtn) replayBtn.addEventListener("click", () => run(card));
+    return card;
+  }
+
+  function render() {
+    const kicker = document.getElementById("c8-kicker");
+    if (config.kind) kicker.textContent = "Crazy 8s · " + config.kind;
+    document.getElementById("c8-title").textContent = config.title;
+    document.getElementById("c8-bar-title").textContent = "Crazy 8s - " + config.title;
+    const bar = document.getElementById("c8-bar");
+    new IntersectionObserver(([e]) => bar.classList.toggle("is-stuck", !e.isIntersecting)).observe(document.querySelector(".c8-head"));
+    document.getElementById("c8-desc").textContent = config.description;
+    if (config.value) {
+      const v = document.getElementById("c8-value");
+      v.hidden = false;
+      v.querySelector("span").textContent = config.value;
+    }
+    const grid = document.getElementById("c8-grid");
+    const ro = new ResizeObserver(entries => entries.forEach(e => { const c = cards.find(c => c.preview === e.target); if (c) fit(c); }));
+    for (const item of items) {
+      const card = renderCard(item.opt);
+      grid.append(card.el);
+      cards.push(card);
+      build(card);
+      if (item.opt.setup) item.opt.setup(card.root);
+      setState(card, "idle");
+      ro.observe(card.preview);
+    }
+    if (!cards.some(c => c.opt.demo)) {
+      document.getElementById("c8-play").hidden = true;
+      document.getElementById("c8-loop-wrap").hidden = true;
+    }
+    applyTheme();
+    cards.forEach(fit);
+  }
+
+  function setScale(s) {
+    scale = s;
+    const grid = document.getElementById("c8-grid");
+    grid.dataset.scale = String(s);
+    document.querySelectorAll("#c8-scale button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.scale) === s)));
+    cards.forEach(fit);
+  }
+
+  document.querySelectorAll("#c8-theme button").forEach(b => b.addEventListener("click", () => { theme = b.dataset.themeChoice; applyTheme(); }));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
+  document.querySelectorAll("#c8-scale button").forEach(b => b.addEventListener("click", () => setScale(Number(b.dataset.scale))));
+  document.getElementById("c8-play").addEventListener("click", () => cards.forEach(run));
+  document.getElementById("c8-loop").addEventListener("change", e => {
+    loop = e.target.checked;
+    if (loop) cards.forEach(c => { if (c.state !== "playing") run(c); });
+  });
+
+  window.C8 = {
+    init(c) { Object.assign(config, c); if (c.stage) config.stage = { ...config.stage, ...c.stage }; },
+    option(o) { items.push({ type: "option", opt: o }); },
+  };
+  document.addEventListener("DOMContentLoaded", render);
+})();
+</script>
+
+<!-- C8:DATA — C8.init(), then one C8.option() per option in number order. -->
+<script>
+</script>
+</body>
+</html>
