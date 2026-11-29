@@ -1,6 +1,6 @@
 ---
 name: crazy-8s
-description: Crazy 8s design exploration — turns a design challenge (a component, a layout or a full page) into one interactive canvas of 8 different solutions, each with a live animated preview, a one-line pitch and pros and cons. Use when the user says "crazy 8s", "crazy eights", or asks for 8 options, directions or alternatives for a piece of UI.
+description: Crazy 8s design exploration — turns a design challenge (a component, a layout or a full page) into one interactive canvas of 8 different solutions, each with a live animated preview, a one-line pitch and pros and cons. Use when the user says "crazy 8s", "crazy eights", or asks for 8 options, directions or alternatives for a piece of UI. Not for non-UI brainstorming or a quick list of ideas in chat.
 ---
 
 # Crazy 8s
@@ -30,7 +30,7 @@ Done when you hold six answers: the original, the user's value, what's fixed ver
 Find the source of truth and read it before designing anything:
 
 - **Code**: the component, its styles and variants, the token files (CSS variables, Tailwind config, theme objects), the icon set, and any design-system doc (`DESIGN.md`, Storybook docs).
-- **Figma**: a link → read it with the Figma tools when they're connected.
+- **Figma**: a link → read it with the Figma tools when they're connected. Without them, ask for a screenshot or an exported frame.
 - **Screenshot only**: read the image; derive tokens from it and say so in the canvas description.
 
 Extract the tokens into the canvas's design stylesheet, in light and dark. What each fidelity level uses from them is in [references/fidelity.md](references/fidelity.md).
@@ -45,7 +45,7 @@ Done when 8 concepts pass the spread check and every one still delivers the valu
 
 ## 5. Build the canvas
 
-Copy [assets/canvas.html](assets/canvas.html) to the output (the host's scratchpad if it has one, otherwise `./crazy-8s/<challenge-slug>.html`) and fill it as [references/authoring.md](references/authoring.md) describes: the design stylesheet, one `<template>` and one `C8.option()` per solution, and a scripted demo for each when the user asked for demos.
+Copy [assets/canvas.html](assets/canvas.html) to `<challenge-slug>.html` outside the user's repo: the host's scratchpad if it has one, otherwise the system temp folder. If you must write inside the repo, tell the user the file is untracked. and fill it as [references/authoring.md](references/authoring.md) describes: the design stylesheet, one `<template>` and one `C8.option()` per solution, and a scripted demo for each when the user asked for demos.
 
 Per option card:
 - **Number and name**: a short, memorable name for the move ("Inline chips", "Command palette"), never "Option 3".
@@ -56,15 +56,15 @@ Done when all 8 previews render at the chosen fidelity, work by hand, and every 
 
 ## 6. Check it, then show it
 
-When a browser tool is available, open the file, read the console, press **Play all** when there are demos, try a few previews by hand, toggle dark mode and each size, and look at a screenshot. Fix what breaks.
+When a browser tool is available, serve or open the file, read the console, press **Play all** when there are demos, try a few previews by hand, toggle dark mode and each size, and look at a screenshot. Fix what breaks.
 
-Then publish it as an Artifact when the host has the Artifact tool, following the host's own artifact rules. The Artifact host wraps pages in its own document, so publish a copy with the `<!doctype>`, `<html>`, `<head>` and `<body>` tags removed (their contents stay). Without the Artifact tool, hand over the HTML file path and open it if you can.
+Then publish it as an Artifact when the host has the Artifact tool, following the host's own artifact rules. The Artifact host wraps pages in its own document, so publish `<challenge-slug>.artifact.html`: a copy with the `<!doctype>`, `<html>`, `<head>` and `<body>` tags removed (their contents stay). Regenerate it from the source file after every change and always publish that same path, so republishing keeps one URL. Without the Artifact tool, hand over the HTML file path and open it if you can.
 
-Done when the canvas is published (or the file is handed over) and you have seen it working.
+Done when the canvas is published (or the file is handed over) and you have seen it working. Without a browser, say plainly that it is unverified.
 
 ## 7. Ask for the favorite
 
-Ask with the host's question tool, in one call:
+Ask with the host's question tool. This is the one place two questions go in a single call; without a question tool, ask both in one chat message:
 1. "Which one is your favorite?" Options: your three strongest, by number and name. The user can type any other number.
 2. "What next?" Options: another 8 on the favorite; combine two options; done.
 

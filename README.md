@@ -21,10 +21,12 @@ git clone https://github.com/matan-rosen/crazy-8s-skill.git ~/.claude/skills/cra
 
 Then, in Claude Code, talk about the thing you're designing and say "crazy 8s".
 
+Canvases run in current Chrome, Edge and Safari, and Firefox 126 or later (they use CSS `zoom`).
+
 ## How a run goes
 
 1. **Pin the challenge** from what you were just discussing.
-2. **Five questions, one at a time**, each with options written for your challenge: the original, the value every option keeps, what's fixed, how far to go, and fidelity (high, mid or low).
+2. **Six questions, one at a time**, each with options written for your challenge: the original, the value every option keeps, what's fixed, how far to go, fidelity (high, mid or low), and whether previews demo themselves.
 3. **Ground it in the real product**: Claude reads your code, tokens and design-system docs, or a Figma link or screenshot.
 4. **Diverge on paper**: 8 one-line concepts that pass a spread check.
 5. **Build** the canvas from `assets/canvas.html`.
@@ -34,7 +36,7 @@ Then, in Claude Code, talk about the thing you're designing and say "crazy 8s".
 ## Files
 
 - `SKILL.md`: the steps Claude follows.
-- `references/intake.md`: the five intake questions.
+- `references/intake.md`: the six intake questions.
 - `references/divergence.md`: how options stay different, and how follow-ups build on a favorite.
 - `references/fidelity.md`: what high, mid and low fidelity mean.
 - `references/authoring.md`: how to fill the canvas, the demo helpers, and what the shell already does.
