@@ -30,7 +30,7 @@ The previews look like the real product.
 
 ## Stage
 
-Components: their real size plus room for overlays such as a dropdown, on their real surface color (at low fidelity, a plain light surface). Layouts and pages: the product's real viewport, default 1280 × 800.
+Components: their real size plus room for overlays such as a dropdown, on their real surface color (at low fidelity, a plain neutral surface in both themes). Layouts and pages: the product's real viewport, default 1280 × 800.
 
 ## Dark mode
 

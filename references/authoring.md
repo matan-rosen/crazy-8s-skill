@@ -1,6 +1,6 @@
 # Authoring the canvas
 
-`assets/canvas.html` is a finished shell: header, controls, grid, cards, theme, sizes, demo runner. Copy it and fill four marked places. Leave the shell's own styles, script and credit footer as they are: every canvas looks the same so the solutions are the only thing that varies.
+`assets/canvas.html` is a finished shell: header, controls, grid, cards, theme, sizes, demo runner. Copy it and fill four marked places. Leave the shell's own styles, script and credit footer as they are: every canvas looks the same so the solutions are the only thing that varies. Remove the footer only when the user running the skill asks for that.
 
 ## 1. `<title>`
 
@@ -21,7 +21,7 @@ Replace its `<style>` with the product's tokens and base styles. It is cloned in
 
 ## 4. Options — `<template id="opt-N">` + `C8.option()`
 
-Each option is a template placed at `<!-- C8:OPTIONS -->` and a registration in the `C8:DATA` script.
+Each option is a template placed at `<!-- C8:OPTIONS -->` and a registration in the `C8:DATA` script. An option reads `<template id="opt-N">` by default; set `template: "some-id"` to point it elsewhere, for example to share one template between options.
 
 ```html
 <template id="opt-3">
@@ -32,12 +32,17 @@ Each option is a template placed at `<!-- C8:OPTIONS -->` and a registration in 
 </template>
 ```
 
-Option styles are scoped to that preview, so plain class names are safe. Live behavior (filtering as you type, opening a menu on click) is ordinary script inside `setup`; use real event listeners so the preview works by hand after the demo.
+Option styles are scoped to that preview, so plain class names are safe. Live behavior (filtering as you type, opening a menu on click) is ordinary script inside `setup(root, { signal })`; use real event listeners so the preview works by hand after the demo.
+
+- Anything `setup` attaches outside `root` (listeners on `document` or `window`, timers, observers) must stop when `signal` aborts, which happens on every replay: `document.addEventListener("keydown", fn, { signal })`.
+- Events from inside the preview reach `document` retargeted to the preview's host. For an outside-click check use `e.composedPath().includes(el)`, not `root.contains(e.target)`.
+- If `setup` throws, that card shows the error and the rest of the canvas still renders.
+- The `C8:DATA` script is inline, so a literal `</script>` anywhere in option text or code ends it early and blanks the canvas. Write `<\/script>` instead.
 
 ```js
 C8.init({
   title: "Search box",
-  kind: "Component",                     // Component · Layout · Page
+  kind: "Component",                     // display text: Component, Layout or Page
   description: "The search field used above tables and in pickers.",
   value: "Find a row in a long table in seconds.",
   stage: { height: 220 },                // components: height only; layouts and pages add width
@@ -50,7 +55,7 @@ C8.option({
   pros: ["Shows every active filter at a glance", "Easy to undo one term"],
   cons: ["Grows wide with many terms", "Needs a delimiter users must learn"],
   stage: { height: 260 },                // optional per-option override
-  setup(root) {
+  setup(root, { signal }) {
     const input = root.querySelector("input");
     input.addEventListener("keydown", e => { /* make it work by hand */ });
   },
@@ -69,19 +74,23 @@ Omit `demo` when the user chose no demos in intake, or for an option with nothin
 
 ## The demo contract
 
-Each run replaces the preview with a fresh shadow root built from its template, runs `setup` on it, then calls `demo(ctx)`. That rebuild is the reset, so a demo never cleans up after itself, and listeners `setup` adds to `root` never pile up across replays.
+Each run replaces the preview with a fresh shadow root built from its template, aborts the previous `setup`'s `signal`, runs `setup` on the new root, then calls `demo(ctx)`. That rebuild is the reset, so a demo never cleans up after itself.
+
+A demo started from one card (click, Enter or Space on the preview, or its replay button) moves real focus as it clicks and types. Under **Play all** and **Loop**, every demo runs at once, so demos send `focus` and `focusin` events instead of moving real focus, and don't steal it from each other. Don't rely on `document.activeElement` or blur-to-close inside a demo.
 
 While a demo plays, the preview ignores the pointer. When it ends, focus left on anything but a text field is cleared, and the preview stays live: the viewer can click and type in it. The replay button and **Play all** rebuild and run it again; **Loop** repeats it.
 
-`ctx` helpers. Targets are a CSS selector inside the preview or an element.
+`ctx` helpers. Targets are a CSS selector inside the preview or an element; a target that matches nothing throws a clear error.
 
 | Helper | Does |
 |---|---|
+| `ctx.root`, `ctx.stage` | The preview's shadow root, and the `.c8-stage` element inside it that holds the markup. |
+| `ctx.signal` | Aborts when the demo is stopped or replayed. |
 | `ctx.wait(ms)` | Pause. Every pause goes through this so stop, replay and reduced motion work. |
 | `ctx.moveTo(t)` | Glide the fake cursor to the element's center. |
 | `ctx.click(t)` | Move there, show a press ripple, add `.is-active` briefly and fire a real `click`. Text fields also get focus; buttons don't, so no focus ring is left behind. |
 | `ctx.hover(t, on = true)` | Move there and toggle `.is-hover`. |
-| `ctx.type(t, text, delay = 70)` | Focus and type character by character, firing real `input` events. |
+| `ctx.type(t, text, delay = 70)` | Focus and type character by character, firing real `input` events. On a `<select>`, sets the value and fires `input` and `change`. |
 | `ctx.clear(t)` | Empty an input, firing `input`. |
 | `ctx.key(t, key, init)` | Fire `keydown` and `keyup` (`"Enter"`, `"ArrowDown"`, `"Escape"`, `{ metaKey: true }`). |
 | `ctx.$(sel)`, `ctx.$$(sel)` | Query inside the preview. |
@@ -126,5 +135,5 @@ These are decided. Keep them when editing the shell, and don't rebuild them per 
 - **Size.** x1 / x2 / x3 segmented control. It draws previews at 1×, 2× or 3× and sets the minimum card width (360px, 640px, full width), so columns drop early as the window narrows.
 - **Play all and Loop.** Play all runs every demo; Loop replays them until it's turned off. Both hide when no option has a demo, as does every "No motion" tag.
 - **Cards.** Number, name, an optional tag, a replay button (or "No motion"), one line, 2 pros (+) and 2 cons (−). Cards in a row share one height. Names stay on one line and truncate, with the full name on hover.
-- **Click to play.** Clicking an idle preview plays its demo with a fake cursor; the preview ignores the pointer while playing and is live afterward.
-- **Footer.** "Stay creative, believe in your craft." over the credit "Crazy 8s skill by Matan Rosen" (linking to the author's LinkedIn) and "Get the skill on GitHub" (linking to the skill's repo). It stays on every canvas.
+- **Click to play.** Clicking an idle preview, or focusing it and pressing Enter or Space, plays its demo with a fake cursor; the preview ignores the pointer while playing and is live afterward. Reduced motion shortens pauses and drops the press ripple.
+- **Footer.** "Stay creative, believe in your craft." over the credit "Crazy 8s skill by Matan Rosen" (linking to the author's LinkedIn) and "Get the skill on GitHub" (linking to the skill's repo). It stays on every canvas unless the user running the skill asks to remove it.

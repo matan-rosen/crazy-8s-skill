@@ -11,6 +11,7 @@ Every question and every option is written for the challenge on the table. Optio
 - Put your best guess first and mark it "(Recommended)".
 - Give each option a one-line description that says what choosing it changes in the 8 solutions.
 - When the conversation already answers a question, turn it into a confirmation: the known answer as the first option, one or two plausible corrections after it.
+- When the conversation already answers four or more of the six, confirm them together in one message and ask only the rest one at a time.
 
 ## The six questions
 
@@ -46,7 +47,7 @@ How finished the 8 previews should look, traded against how long the run takes. 
 - **Mid fidelity**: real fonts, spacing and layout in grayscale with one accent. About half the time.
 - **Low fidelity**: wireframe boxes and labels. Fastest; good for comparing ideas before investing in any.
 
-*Example:* "How finished should the 8 Searchbox previews be?" → High: the real md field with focus ring, spinner, × and a live list · Mid: grayscale field and list, typing demos · Low: boxes and labels, the idea only.
+*Example:* "How finished should the 8 Searchbox previews be?" → High: the real field with its focus ring, spinner, × and a live list · Mid: grayscale field and list, typing demos · Low: boxes and labels, the idea only.
 
 What each level means in practice is in [fidelity.md](fidelity.md).
 
