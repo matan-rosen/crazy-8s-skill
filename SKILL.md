@@ -1,0 +1,71 @@
+---
+name: crazy-8s
+description: Crazy 8s design exploration — turns a design challenge (a component, a layout or a full page) into one interactive canvas of 8 different solutions, each with a live animated preview, a one-line pitch and pros and cons. Use when the user says "crazy 8s", "crazy eights", or asks for 8 options, directions or alternatives for a piece of UI.
+---
+
+# Crazy 8s
+
+One run produces one canvas: the original plus 7 solutions that are different in kind (different UI, or different behavior) while giving the end user the same value. Every preview is rendered at the fidelity the user picked, demos itself on click, and is then live to try. The canvas around the previews is a blank, quiet shell; the solutions are the only thing with a design.
+
+The original is always #1. When nothing exists yet, #1 is a conventional **Baseline**: the most standard, expected solution. The canvas's fixed behavior (theme, sizes, sticky controls, cards, footer) is listed under "What the shell already does" in [references/authoring.md](references/authoring.md).
+
+Work through the steps in order. Each ends on its own done-when.
+
+## 1. Pin the challenge
+
+Read the conversation before the trigger: the challenge is usually already there (a component being built, a screen being discussed, a pain point). If nothing was discussed, ask one open question for the challenge first.
+
+Classify it as **component**, **layout** or **page**. It sets the stage size and how fidelity applies in step 3.
+
+Done when you can state the challenge in one sentence and its type.
+
+## 2. Intake: five questions, one at a time
+
+Follow [references/intake.md](references/intake.md). Five questions, each asked on its own with options written for *this* challenge, never a generic questionnaire.
+
+Done when you hold five answers: the original, the user's value, what's fixed versus free, the range, and the fidelity.
+
+## 3. Ground it in the real product
+
+Find the source of truth and read it before designing anything:
+
+- **Code**: the component, its styles and variants, the token files (CSS variables, Tailwind config, theme objects), the icon set, and any design-system doc (`DESIGN.md`, Storybook docs).
+- **Figma**: a link → read it with the Figma tools when they're connected.
+- **Screenshot only**: read the image; derive tokens from it and say so in the canvas description.
+
+Extract the tokens into the canvas's design stylesheet, in light and dark. What each fidelity level uses from them is in [references/fidelity.md](references/fidelity.md).
+
+Done when the design stylesheet carries what the chosen fidelity needs in both themes. At high fidelity, that means you can reproduce the original pixel-close.
+
+## 4. Diverge on paper first
+
+Follow [references/divergence.md](references/divergence.md). Write all 8 concepts as one line each, run the spread check, and only then build.
+
+Done when 8 concepts pass the spread check and every one still delivers the value from intake.
+
+## 5. Build the canvas
+
+Copy [assets/canvas.html](assets/canvas.html) to the output (the host's scratchpad if it has one, otherwise `./crazy-8s/<challenge-slug>.html`) and fill it as [references/authoring.md](references/authoring.md) describes: the design stylesheet, one `<template>` and one `C8.option()` per solution, a scripted demo for each.
+
+Per option card:
+- **Number and name**: a short, memorable name for the move ("Inline chips", "Command palette"), never "Option 3".
+- **One line**: what it does differently, in plain words.
+- **2 pros, 2 cons**: concrete and specific to this option, about what the user gains or pays (speed, clarity, discoverability, space, effort to build). "Clean look" and "modern" are not pros.
+
+Done when all 8 previews render at the chosen fidelity and every demo plays through without console errors.
+
+## 6. Check it, then show it
+
+When a browser tool is available, open the file, read the console, press **Play all**, toggle dark mode and each size, and look at a screenshot. Fix what breaks.
+
+Then publish it as an Artifact when the host has the Artifact tool, following the host's own artifact rules. The Artifact host wraps pages in its own document, so publish a copy with the `<!doctype>`, `<html>`, `<head>` and `<body>` tags removed (their contents stay). Without the Artifact tool, hand over the HTML file path and open it if you can.
+
+Done when the canvas is published (or the file is handed over) and you have seen it working.
+
+## 7. Ask for the favorite
+
+Ask with the host's question tool, in one call:
+1. "Which one is your favorite?" Options: your three strongest, by number and name. The user can type any other number.
+2. "What next?" Options: another 8 on the favorite; combine two options; done.
+
+**More options** go into the same file, right after the last card, as one continuous list. There are no rounds, headings or dividers, and the numbering runs on (9–16, then 17–24, as long as the user keeps going). Each batch is 8 new options tagged with where they came from ("From #8"). They keep the favorite's core move and vary everything around it (see [references/divergence.md](references/divergence.md)). Republish to the same artifact. Then ask the two questions again.
