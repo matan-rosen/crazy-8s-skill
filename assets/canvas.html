@@ -52,6 +52,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; }
 body {
   background: var(--c8-bg);
@@ -408,7 +409,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       name.append(replay);
     } else {
       const tag = document.createElement("span");
-      tag.className = "c8-tag";
+      tag.className = "c8-tag c8-nomotion";
       tag.textContent = "No motion";
       name.append(tag);
     }
@@ -456,6 +457,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (!cards.some(c => c.opt.demo)) {
       document.getElementById("c8-play").hidden = true;
       document.getElementById("c8-loop-wrap").hidden = true;
+      document.querySelectorAll(".c8-nomotion").forEach(t => t.remove());
     }
     applyTheme();
     cards.forEach(fit);
