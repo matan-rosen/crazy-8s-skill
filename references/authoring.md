@@ -71,7 +71,7 @@ Omit `demo` for an option that has nothing to animate: the card shows "No motion
 
 Each run replaces the preview with a fresh shadow root built from its template, runs `setup` on it, then calls `demo(ctx)`. That rebuild is the reset, so a demo never cleans up after itself, and listeners `setup` adds to `root` never pile up across replays.
 
-While a demo plays, the preview ignores the pointer. When it ends the preview stays live: the viewer can click and type in it. The replay button and **Play all** rebuild and run it again; **Loop** repeats it.
+While a demo plays, the preview ignores the pointer. When it ends, focus left on anything but a text field is cleared, and the preview stays live: the viewer can click and type in it. The replay button and **Play all** rebuild and run it again; **Loop** repeats it.
 
 `ctx` helpers. Targets are a CSS selector inside the preview or an element.
 
@@ -79,7 +79,7 @@ While a demo plays, the preview ignores the pointer. When it ends the preview st
 |---|---|
 | `ctx.wait(ms)` | Pause. Every pause goes through this so stop, replay and reduced motion work. |
 | `ctx.moveTo(t)` | Glide the fake cursor to the element's center. |
-| `ctx.click(t)` | Move there, show a press ripple, add `.is-active` briefly, focus it, fire a real `click`. |
+| `ctx.click(t)` | Move there, show a press ripple, add `.is-active` briefly and fire a real `click`. Text fields also get focus; buttons don't, so no focus ring is left behind. |
 | `ctx.hover(t, on = true)` | Move there and toggle `.is-hover`. |
 | `ctx.type(t, text, delay = 70)` | Focus and type character by character, firing real `input` events. |
 | `ctx.clear(t)` | Empty an input, firing `input`. |
