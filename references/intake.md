@@ -1,6 +1,6 @@
 # Intake
 
-Five questions, asked **one at a time**, each with 2–4 options. Wait for each answer before writing the next question: an answer often changes what the next one should offer.
+Six questions, asked **one at a time**, each with 2–4 options. Wait for each answer before writing the next question: an answer often changes what the next one should offer.
 
 Use the host's question tool (in Claude Code, `AskUserQuestion` with one question per call). Without one, ask in chat with numbered options and "or tell me something else".
 
@@ -12,7 +12,7 @@ Every question and every option is written for the challenge on the table. Optio
 - Give each option a one-line description that says what choosing it changes in the 8 solutions.
 - When the conversation already answers a question, turn it into a confirmation: the known answer as the first option, one or two plausible corrections after it.
 
-## The five questions
+## The six questions
 
 ### 1. The original
 
@@ -42,14 +42,23 @@ How far the 7 new options may travel from the original. Options are phrased with
 
 How finished the 8 previews should look, traded against how long the run takes. This is the one question with fixed options. Only the descriptions change: name what this challenge's previews would actually contain at each level.
 
-- **High fidelity (Recommended)**: the real product. Real tokens, icons, states and content, scripted demos, and previews you can use after the demo. Takes the longest.
-- **Mid fidelity**: real fonts, spacing and layout in grayscale with one accent, simple demos. About half the time.
-- **Low fidelity**: wireframe boxes and labels, one-step demos or none. Fastest; good for comparing ideas before investing in any.
+- **High fidelity (Recommended)**: the real product. Real tokens, icons, states and content. Takes the longest.
+- **Mid fidelity**: real fonts, spacing and layout in grayscale with one accent. About half the time.
+- **Low fidelity**: wireframe boxes and labels. Fastest; good for comparing ideas before investing in any.
 
 *Example:* "How finished should the 8 Searchbox previews be?" → High: the real md field with focus ring, spinner, × and a live list · Mid: grayscale field and list, typing demos · Low: boxes and labels, the idea only.
 
 What each level means in practice is in [fidelity.md](fidelity.md).
 
+### 6. Demos
+
+Whether each preview gets an automatic, scripted demo, traded against time. Fixed options; only the descriptions change, naming the moment this challenge's demos would show.
+
+- **Automatic demos (Recommended)**: clicking a preview plays a short scripted demo with a fake cursor, and Play all and Loop run every demo at once. Previews stay usable by hand afterward. Takes more time.
+- **No demos**: previews are live from the start, and the viewer tries each one by hand. Faster.
+
+*Example:* "Should the 8 Searchbox previews demo themselves?" → Automatic demos: each one types "pay" and narrows the list on click · No demos: you type into each one yourself.
+
 ## Done when
 
-You hold five answers and can say, in one sentence each: what the original is, the value every option keeps, what's fixed, how far to go, and at what fidelity.
+You hold six answers and can say, in one sentence each: what the original is, the value every option keeps, what's fixed, how far to go, at what fidelity, and whether previews demo themselves.

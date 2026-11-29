@@ -65,7 +65,7 @@ C8.option({
 
 `n` is the number on the card and `opt-N` the template it reads.
 
-Omit `demo` for an option that has nothing to animate: the card shows "No motion" and the preview is simply live.
+Omit `demo` when the user chose no demos in intake, or for an option with nothing to animate: the preview is simply live. When some options have demos, the ones without show "No motion"; when none do, the canvas hides Play all, Loop, the replay buttons and "No motion" entirely.
 
 ## The demo contract
 
@@ -124,7 +124,7 @@ These are decided. Keep them when editing the shell, and don't rebuild them per 
 - **Sticky control bar.** Theme, size, Loop and Play all stay pinned while scrolling. Once the header scrolls away, the bar shows "Crazy 8s - <title>" on its left; on phone widths it shows only the controls.
 - **Theme.** A Light / Dark segmented control. It starts on the device theme and follows it until the viewer picks one.
 - **Size.** x1 / x2 / x3 segmented control. It draws previews at 1×, 2× or 3× and sets the minimum card width (360px, 640px, full width), so columns drop early as the window narrows.
-- **Play all and Loop.** Play all runs every demo; Loop replays them until it's turned off. Both hide when no option has a demo.
+- **Play all and Loop.** Play all runs every demo; Loop replays them until it's turned off. Both hide when no option has a demo, as does every "No motion" tag.
 - **Cards.** Number, name, an optional tag, a replay button (or "No motion"), one line, 2 pros (+) and 2 cons (−). Cards in a row share one height. Names stay on one line and truncate, with the full name on hover.
 - **Click to play.** Clicking an idle preview plays its demo with a fake cursor; the preview ignores the pointer while playing and is live afterward.
 - **Footer.** "Stay creative, believe in your craft." over the credit "Crazy 8s skill by Matan Rosen" (linking to the author's LinkedIn) and "Get the skill on GitHub" (linking to the skill's repo). It stays on every canvas.

@@ -1,6 +1,6 @@
 # Fidelity
 
-The user picks the level in intake question 5. The canvas around the previews never changes; only the previews do.
+The user picks the level in intake question 5, and whether there are demos in question 6. The canvas around the previews never changes; only the previews do. With demos on, each level's demo is described below; with demos off, skip them and make every preview work by hand.
 
 ## High fidelity
 
@@ -11,7 +11,7 @@ The previews look like the real product.
 - Icons copied from the project's icon set as inline SVG. When there is no icon set, use simple, consistent 1.5px-stroke icons and say so in the description.
 - Real states the demo passes through: hover, focus, filled, loading, empty, error — whatever the challenge touches.
 - Real content: plausible labels and data from the product's domain, never lorem ipsum.
-- Scripted demos, and previews that work by hand once the demo ends.
+- Demos walk through the real states, and previews work by hand once the demo ends.
 
 **Layouts and pages:** the regions the challenge is about are high fidelity as above. The surrounding shell, nav and secondary content use real structure and real neutral tokens, with content as blocks and short real labels.
 
@@ -19,13 +19,13 @@ The previews look like the real product.
 
 - Real font, type scale, spacing and proportions; grayscale from the design system's neutral tokens, with one accent only on what the challenge is about.
 - Real labels and headings; content as blocks and lines with a few real words where they carry meaning.
-- Simple demos: the one moment that makes the option different (typing, a panel opening, content reflowing).
+- Demos show only the one moment that makes the option different (typing, a panel opening, content reflowing).
 
 ## Low fidelity
 
 - Wireframe: boxes, lines and short labels in the system font, two grays and one accent.
 - Real proportions only where they decide the idea (a sidebar's width, a field's place in a toolbar).
-- A one-step demo, or none: a card with nothing to animate shows "No motion".
+- Demos are one step at most.
 - Pros and cons still get the same care; at this level they carry most of the comparison.
 
 ## Stage
