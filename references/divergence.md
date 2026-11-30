@@ -34,14 +34,18 @@ Write 8 one-liners before any code:
 
 Swap any option that fails, then re-run the check.
 
+### Grounding principle
+
+Give each concept the one principle it leans on most, so the designer can explain the choice to others. Name it and say in one sentence how this option applies it. Draw from UX laws and heuristics (Hick's law, Fitts's law, Jakob's law, Miller's law, Tesler's law, the Doherty threshold, progressive disclosure, recognition over recall, error prevention, consistency, Nielsen's heuristics), UI principles (visual hierarchy, proximity and grouping, affordance and signifiers, feedback), and psychology (cognitive load, anchoring, default effect, loss aversion, the peak-end rule, the Zeigarnik effect). Pick what genuinely drives the option; don't decorate it. Two options may share a principle only if they apply it differently.
+
 Restyles (color, radius, shadow, font only) never count as a new move. Fold a good visual idea into whichever option it suits.
 
-## More options on a favorite
+## Next iterations
 
-The favorite stays where it is on the canvas. The next 8 new options:
+The picked option is carried into the new iteration as its first card, and stays marked in the earlier one. The next 8 new options:
 
 - keep the favorite's **primary** move (the axis that made it the favorite);
 - vary its secondary axes, edge cases, states and details: empty, error, many items, first-time use, touch, keyboard path;
 - may borrow the strongest part of another option on the canvas ("#4 with #7's suggestions").
 
-The spread check still applies, measured against the favorite instead of the original. When the user asks to combine two options, the 8 explore different mixes of the two, each tagged with both numbers.
+The spread check still applies, measured against the favorite instead of the original. When the user asks to combine two options, both are carried over and the 8 explore different mixes of them.

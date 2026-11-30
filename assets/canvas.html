@@ -87,10 +87,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .c8-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; background: var(--c8-control-on); color: var(--c8-control-on-text); }
 .c8-btn svg { width: 12px; height: 12px; }
 .c8-btn:focus-visible, .c8-seg button:focus-visible, .c8-replay:focus-visible { outline: 2px solid var(--c8-text); outline-offset: 2px; }
-.c8-grid { --c8-min: 360px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--c8-min)), 1fr)); gap: 16px; align-items: stretch; }
-.c8-grid[data-scale="2"] { --c8-min: 640px; }
-.c8-grid[data-scale="3"] { --c8-min: 100%; }
-.c8-card { background: var(--c8-card); border: 1px solid var(--c8-border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.c8-grid { --c8-cols: 3; display: grid; grid-template-columns: repeat(var(--c8-cols), minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.c8-iters { display: flex; flex-direction: column; gap: 12px; }
+.c8-iter-h { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 4px; border: 0; border-top: 1px solid var(--c8-border); background: none; color: var(--c8-text); font: inherit; text-align: left; cursor: pointer; }
+.c8-iter:first-child .c8-iter-h { border-top: 0; }
+.c8-iter-h:focus-visible { outline: 2px solid var(--c8-text); outline-offset: 2px; border-radius: 6px; }
+.c8-iter-h svg { width: 14px; height: 14px; flex: none; color: var(--c8-muted); transition: transform .15s; }
+.c8-iter-h[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.c8-iter-h b { font-size: 15px; font-weight: 600; }
+.c8-iter-h span { color: var(--c8-muted); font-size: 13px; }
+.c8-iter-h .c8-iter-pick { margin-left: auto; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--c8-control); color: var(--c8-text); }
+.c8-iter > .c8-grid { padding-bottom: 8px; }
+.c8-card.is-picked { border-color: var(--c8-text); box-shadow: 0 0 0 1px var(--c8-text); }
+.c8-picked { flex: none; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--c8-control-on); color: var(--c8-control-on-text); }
+.c8-num[title] { cursor: help; }
+.c8-pcrow { display: flex; align-items: flex-start; gap: 12px; }
+.c8-pcrow .c8-pc { flex: 1; min-width: 0; }
+.c8-ux { position: relative; flex: none; margin-top: 4px; }
+.c8-ux-b { border: 1px solid var(--c8-border); background: var(--c8-card); color: var(--c8-muted); font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .02em; padding: 1px 7px; border-radius: 999px; cursor: help; }
+.c8-ux-b:hover, .c8-ux-b:focus-visible { color: var(--c8-text); border-color: var(--c8-text); outline: none; }
+.c8-ux-pop { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; width: min(280px, 70vw); padding: 10px 12px; border-radius: 10px; background: var(--c8-control-on); color: var(--c8-control-on-text); font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgb(0 0 0 / .18); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s, transform .15s; }
+.c8-ux-pop b { display: block; font-size: 13px; margin-bottom: 2px; }
+.c8-ux:hover .c8-ux-pop, .c8-ux-b:focus-visible + .c8-ux-pop { opacity: 1; transform: none; }
+.c8-card { background: var(--c8-card); border: 1px solid var(--c8-border); border-radius: 12px; display: flex; flex-direction: column; }
+.c8-card > .c8-preview { border-radius: 11px 11px 0 0; }
 .c8-preview { position: relative; background: var(--c8-preview); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 16px; }
 .c8-host { display: block; flex: none; }
 .c8-card[data-state="idle"][data-demo] .c8-preview { cursor: pointer; }
@@ -155,11 +175,18 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         <button type="button" data-scale="2" aria-pressed="false">x2</button>
         <button type="button" data-scale="3" aria-pressed="false">x3</button>
       </div>
+      <div class="c8-seg" role="group" aria-label="Columns" id="c8-cols">
+        <button type="button" data-cols="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-cols="1" aria-pressed="false">1</button>
+        <button type="button" data-cols="2" aria-pressed="false">2</button>
+        <button type="button" data-cols="3" aria-pressed="false">3</button>
+        <button type="button" data-cols="4" aria-pressed="false">4</button>
+      </div>
       <label class="c8-switch" id="c8-loop-wrap"><input type="checkbox" id="c8-loop"><span class="c8-track"></span>Loop</label>
       <button type="button" class="c8-btn" id="c8-play"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.8v8.4c0 .5.5.8.9.5l6.5-4.2c.4-.3.4-.8 0-1L3.9 1.3c-.4-.3-.9 0-.9.5Z"/></svg>Play all</button>
     </div>
   </div>
-  <main class="c8-grid" id="c8-grid" data-scale="1"></main>
+  <main class="c8-iters" id="c8-iters"></main>
   <footer class="c8-foot">
     <p class="c8-sign">Stay creative, believe in your craft.</p>
     <p>Crazy 8s skill by <a href="https://www.linkedin.com/in/ux-ux/" target="_blank" rel="noopener noreferrer">Matan Rosen</a> · <a href="https://github.com/matan-rosen/crazy-8s-skill" target="_blank" rel="noopener noreferrer">Get the skill on GitHub</a></p>
@@ -183,10 +210,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = motionQuery.matches;
   motionQuery.addEventListener("change", e => { reduced = e.matches; });
-  const config = { title: "", description: "", value: "", kind: "", stage: { height: 240 } };
-  const options = [];
+  const CHEVRON_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>';
+  const GAP = 16;
+  const MIN_CARD = 280;
+  const MIN_PAGE_ZOOM = 0.5;
+  const config = { title: "", description: "", value: "", kind: "", themes: "both", stage: { height: 240 } };
+  const iterations = [{ n: 1, from: [], note: "", options: [] }];
   const cards = [];
+  const sections = [];
   let scale = 1;
+  let cols = "auto";
   let loop = false;
   let theme = null;
 
@@ -199,6 +232,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       const t = setTimeout(() => { signal.removeEventListener("abort", onAbort); resolve(); }, ms);
       signal.addEventListener("abort", onAbort, { once: true });
     });
+  }
+
+  function startTheme() {
+    if (config.themes === "light" || config.themes === "dark") theme = config.themes;
   }
 
   function effectiveTheme() {
@@ -217,15 +254,38 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     else card.title.removeAttribute("title");
   }
 
+  function stageOf(opt) {
+    const stage = { ...config.stage, ...opt.stage };
+    if (stage.fill === undefined) stage.fill = String(config.kind).toLowerCase() === "component";
+    return stage;
+  }
+
+  function columnsFor(grid, opts) {
+    const width = grid.clientWidth;
+    if (!width) return 1;
+    const maxFit = Math.max(1, Math.min(4, Math.floor((width + GAP) / (MIN_CARD + GAP))));
+    if (cols !== "auto") return Math.min(Number(cols), maxFit);
+    const real = Math.max(...opts.map(o => stageOf(o).width || 0));
+    if (!real) return Math.min(3, maxFit);
+    const fixed = opts.some(o => stageOf(o).width && !stageOf(o).fill);
+    const needed = real * scale * (fixed ? MIN_PAGE_ZOOM : 1) + 34;
+    return Math.max(1, Math.min(4, maxFit, Math.floor((width + GAP) / (needed + GAP))));
+  }
+
+  function layout() {
+    sections.forEach(s => s.grid.style.setProperty("--c8-cols", String(columnsFor(s.grid, s.cards.map(c => c.opt)))));
+    cards.forEach(fit);
+  }
+
   function fit(card) {
     const width = card.preview.clientWidth;
     if (!width || !card.host) return;
-    const stage = { ...config.stage, ...card.opt.stage };
+    const stage = stageOf(card.opt);
     const avail = Math.max(1, width - 32);
     if (stage.width) {
       const z = Math.max(0.05, Math.min(scale, avail / stage.width));
       card.host.style.zoom = z;
-      card.host.style.width = stage.width + "px";
+      card.host.style.width = (stage.fill ? Math.floor(avail / z) : stage.width) + "px";
       card.preview.style.height = Math.round(stage.height * z + 32) + "px";
     } else {
       card.host.style.zoom = scale;
@@ -414,10 +474,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     setState(card, "done");
   }
 
-  function renderCard(opt) {
+  function renderCard(opt, iter) {
     const el = document.createElement("article");
     el.className = "c8-card";
-    el.id = "option-" + opt.n;
+    el.id = "option-" + opt.n + (opt.carried ? "-i" + iter.n : "");
     if (opt.demo) el.dataset.demo = "";
     const preview = document.createElement("div");
     preview.className = "c8-preview";
@@ -441,9 +501,16 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const num = document.createElement("span");
     num.className = "c8-num";
     num.textContent = opt.n;
+    num.title = opt.origin || (iterations.length > 1 ? "Iteration " + iter.n : "");
+    if (!num.title) num.removeAttribute("title");
     const h3 = document.createElement("h3");
     h3.textContent = opt.name;
     name.append(num, h3);
+    const picked = document.createElement("span");
+    picked.className = "c8-picked";
+    picked.textContent = "Picked";
+    picked.hidden = true;
+    name.append(picked);
     if (opt.tag) {
       const tag = document.createElement("span");
       tag.className = "c8-tag";
@@ -471,10 +538,30 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     pc.className = "c8-pc";
     (opt.pros || []).forEach(t => { const li = document.createElement("li"); li.className = "pro"; li.textContent = t; pc.append(li); });
     (opt.cons || []).forEach(t => { const li = document.createElement("li"); li.className = "con"; li.textContent = t; pc.append(li); });
-    body.append(name, line, pc);
+    const pcrow = document.createElement("div");
+    pcrow.className = "c8-pcrow";
+    pcrow.append(pc);
+    if (opt.ux && opt.ux.name) {
+      const ux = document.createElement("span");
+      ux.className = "c8-ux";
+      const badge = document.createElement("button");
+      badge.type = "button";
+      badge.className = "c8-ux-b";
+      badge.textContent = "UX";
+      badge.setAttribute("aria-label", "UX principle: " + opt.ux.name);
+      const pop = document.createElement("span");
+      pop.className = "c8-ux-pop";
+      pop.setAttribute("role", "tooltip");
+      const b = document.createElement("b");
+      b.textContent = opt.ux.name;
+      pop.append(b, document.createTextNode(opt.ux.description || ""));
+      ux.append(badge, pop);
+      pcrow.append(ux);
+    }
+    body.append(name, line, pcrow);
     el.append(preview, body);
 
-    const card = { opt, el, preview, title: h3, host: null, root: null, cursor, state: "idle", ctrl: null, setupCtrl: null, stage: null, lastWidth: 0 };
+    const card = { opt, iter, picked, el, preview, title: h3, host: null, root: null, cursor, state: "idle", ctrl: null, setupCtrl: null, stage: null, lastWidth: 0 };
     preview.addEventListener("click", () => { if (card.state === "idle") run(card, true); });
     preview.addEventListener("keydown", e => {
       if (e.target !== preview || (e.key !== "Enter" && e.key !== " ") || card.state === "playing") return;
@@ -499,7 +586,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       v.hidden = false;
       v.querySelector("span").textContent = config.value;
     }
-    const grid = document.getElementById("c8-grid");
     const ro = new ResizeObserver(entries => entries.forEach(e => {
       const c = cards.find(c => c.preview === e.target);
       const w = Math.round(e.contentRect.width);
@@ -507,50 +593,126 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       c.lastWidth = w;
       fit(c);
     }));
-    for (const opt of options) {
-      const card = renderCard(opt);
-      grid.append(card.el);
-      cards.push(card);
-      build(card);
-      setState(card, "idle");
-      ro.observe(card.preview);
-    }
+    const host = document.getElementById("c8-iters");
+    const multi = iterations.length > 1;
+    iterations.forEach((iter, i) => {
+      const section = document.createElement("section");
+      section.className = "c8-iter";
+      section.id = "iteration-" + iter.n;
+      const grid = document.createElement("div");
+      grid.className = "c8-grid";
+      const s = { iter, section, grid, cards: [], head: null };
+      if (multi) {
+        const head = document.createElement("button");
+        head.type = "button";
+        head.className = "c8-iter-h";
+        head.setAttribute("aria-expanded", "true");
+        head.setAttribute("aria-controls", "iteration-" + iter.n + "-grid");
+        grid.id = "iteration-" + iter.n + "-grid";
+        head.innerHTML = CHEVRON_SVG;
+        const t = document.createElement("b");
+        t.textContent = "Iteration " + iter.n;
+        const note = document.createElement("span");
+        note.textContent = iter.note || (iter.from.length ? "Based on #" + iter.from.join(" + #") : iter.options.length + " options");
+        head.append(t, note);
+        const nextFrom = iterations[i + 1] ? iterations[i + 1].from : [];
+        if (nextFrom.length) {
+          const pick = document.createElement("span");
+          pick.className = "c8-iter-pick";
+          pick.textContent = "Picked #" + nextFrom.join(", #");
+          head.append(pick);
+        }
+        head.addEventListener("click", () => setOpen(s, head.getAttribute("aria-expanded") !== "true"));
+        s.head = head;
+        section.append(head);
+      }
+      section.append(grid);
+      host.append(section);
+      sections.push(s);
+      const nextFrom = iterations[i + 1] ? iterations[i + 1].from : [];
+      for (const opt of iter.options) {
+        const card = renderCard(opt, iter);
+        if (nextFrom.includes(opt.n) && !opt.carried) {
+          card.el.classList.add("is-picked");
+          card.picked.hidden = false;
+        }
+        grid.append(card.el);
+        cards.push(card);
+        s.cards.push(card);
+        build(card);
+        setState(card, "idle");
+        ro.observe(card.preview);
+      }
+      if (multi && i < iterations.length - 1) setOpen(s, false);
+    });
+    new ResizeObserver(() => layout()).observe(host);
     if (!cards.some(c => c.opt.demo)) {
       document.getElementById("c8-play").hidden = true;
       document.getElementById("c8-loop-wrap").hidden = true;
       document.querySelectorAll(".c8-nomotion").forEach(t => t.remove());
     }
     applyTheme();
-    cards.forEach(fit);
+    layout();
   }
+
+  function setOpen(s, open) {
+    s.grid.hidden = !open;
+    if (s.head) s.head.setAttribute("aria-expanded", String(open));
+    if (!open) s.cards.forEach(c => { if (c.state === "playing") { stop(c); setState(c, "done"); } });
+    else layout();
+  }
+
+  const visibleCards = () => cards.filter(c => !c.el.closest(".c8-grid").hidden);
 
   function setScale(s) {
     scale = s;
-    const grid = document.getElementById("c8-grid");
-    grid.dataset.scale = String(s);
     document.querySelectorAll("#c8-scale button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.scale) === s)));
-    cards.forEach(fit);
+    layout();
+  }
+
+  function setCols(c) {
+    cols = c;
+    document.querySelectorAll("#c8-cols button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cols === c)));
+    layout();
   }
 
   document.querySelectorAll("#c8-theme button").forEach(b => b.addEventListener("click", () => { theme = b.dataset.themeChoice; applyTheme(); }));
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
   document.querySelectorAll("#c8-scale button").forEach(b => b.addEventListener("click", () => setScale(Number(b.dataset.scale))));
-  document.getElementById("c8-play").addEventListener("click", () => cards.forEach(c => run(c)));
+  document.querySelectorAll("#c8-cols button").forEach(b => b.addEventListener("click", () => setCols(b.dataset.cols)));
+  document.getElementById("c8-play").addEventListener("click", () => visibleCards().forEach(c => run(c)));
   document.getElementById("c8-loop").addEventListener("change", e => {
     loop = e.target.checked;
-    if (loop) cards.forEach(c => { if (c.state !== "playing") run(c); });
+    if (loop) visibleCards().forEach(c => { if (c.state !== "playing") run(c); });
   });
+
+  const allOptions = () => iterations.flatMap(it => it.options.filter(o => !o.carried));
 
   window.C8 = {
     init(c) { Object.assign(config, c); if (c.stage) config.stage = { ...config.stage, ...c.stage }; },
-    option(o) { options.push(o); },
+    iteration(it = {}) {
+      const from = [].concat(it.from || []);
+      const prev = iterations[iterations.length - 1];
+      const iter = { n: iterations.length + 1, from, note: it.note || "", options: [] };
+      for (const n of from) {
+        const source = allOptions().filter(o => o.n === n).pop();
+        if (source) iter.options.push({ ...source, carried: true, origin: "Carried over from Iteration " + prev.n + ", #" + n });
+      }
+      iterations.push(iter);
+    },
+    option(o) {
+      const iter = iterations[iterations.length - 1];
+      const opt = { ...o };
+      if (!opt.origin && iter.from.length) opt.origin = "Iteration " + iter.n + ", based on #" + iter.from.join(" + #");
+      iter.options.push(opt);
+    },
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
-  else setTimeout(render, 0);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { startTheme(); render(); });
+  else setTimeout(() => { startTheme(); render(); }, 0);
 })();
 </script>
 
-<!-- C8:DATA — C8.init(), then one C8.option() per option in number order. -->
+<!-- C8:DATA — C8.init(), one C8.option() per option; C8.iteration({ from: N }) before each later iteration's options. -->
 <script>
 </script>
 </body>

@@ -43,9 +43,11 @@ How far the 7 new options may travel from the original. Options are phrased with
 
 How finished the 8 previews should look, traded against how long the run takes. This is the one question with fixed options. Only the descriptions change: name what this challenge's previews would actually contain at each level.
 
-- **High fidelity (Recommended)**: the real product. Real tokens, icons, states and content. Takes the longest.
+- **High fidelity**: the real product. Real tokens, icons, states and content. Takes the longest.
 - **Mid fidelity**: real fonts, spacing and layout in grayscale with one accent. About half the time.
 - **Low fidelity**: wireframe boxes and labels. Fastest; good for comparing ideas before investing in any.
+
+Mark the recommendation by type: High for a component, Mid for a layout, Low for a page or a flow. Eight high-fidelity pages are heavy to build and to compare; go top-down, and raise the fidelity in a later iteration once the direction is clear.
 
 *Example:* "How finished should the 8 Searchbox previews be?" → High: the real field with its focus ring, spinner, × and a live list · Mid: grayscale field and list, typing demos · Low: boxes and labels, the idea only.
 

@@ -7,7 +7,7 @@ description: Crazy 8s design exploration — turns a design challenge (a compone
 
 One run produces one canvas: the original plus 7 solutions that are different in kind (different UI, or different behavior) while giving the end user the same value. Every preview is rendered at the fidelity the user picked and is live to try; when the user wants demos, it also plays a scripted demo on click. The canvas around the previews is a blank, quiet shell; the solutions are the only thing with a design.
 
-The original is always #1. When nothing exists yet, #1 is a conventional **Baseline**: the most standard, expected solution. The canvas's fixed behavior (theme, sizes, sticky controls, cards, footer) is listed under "What the shell already does" in [references/authoring.md](references/authoring.md).
+The original is always #1. When nothing exists yet, #1 is a conventional **Baseline**: the most standard, expected solution. The canvas's fixed behavior (theme, sizes, columns, iterations, sticky controls, cards, footer) is listed under "What the shell already does" in [references/authoring.md](references/authoring.md).
 
 Work through the steps in order. Each ends on its own done-when.
 
@@ -15,9 +15,9 @@ Work through the steps in order. Each ends on its own done-when.
 
 Read the conversation before the trigger: the challenge is usually already there (a component being built, a screen being discussed, a pain point). If nothing was discussed, ask one open question for the challenge first.
 
-Classify it as **component**, **layout** or **page**. It sets the stage size and how fidelity applies in step 3.
+Classify it as **component**, **layout** or **page**, and note its real size in px: the width it has in the product (a 320px field, a 640px rule builder, a 1280px page). The type and size set the canvas's starting column count and the recommended fidelity.
 
-Done when you can state the challenge in one sentence and its type.
+Done when you can state the challenge in one sentence, its type and its real width.
 
 ## 2. Intake: six questions, one at a time
 
@@ -33,7 +33,7 @@ Find the source of truth and read it before designing anything:
 - **Figma**: a link → read it with the Figma tools when they're connected. Without them, ask for a screenshot or an exported frame.
 - **Screenshot only**: read the image; derive tokens from it and say so in the canvas description.
 
-Extract the tokens into the canvas's design stylesheet, in light and dark. What each fidelity level uses from them is in [references/fidelity.md](references/fidelity.md).
+Note whether the product has a dark theme. Extract the tokens into the canvas's design stylesheet, in light and dark; when the product has no dark theme, derive one so the switcher still works, and start the canvas in light (`themes: "light"`). What each fidelity level uses from them is in [references/fidelity.md](references/fidelity.md).
 
 Done when the design stylesheet carries what the chosen fidelity needs in both themes. At high fidelity, that means you can reproduce the original pixel-close.
 
@@ -41,31 +41,34 @@ Done when the design stylesheet carries what the chosen fidelity needs in both t
 
 Follow [references/divergence.md](references/divergence.md). Write all 8 concepts as one line each, run the spread check, and only then build.
 
-Done when 8 concepts pass the spread check and every one still delivers the value from intake.
+Give each concept one grounding principle (UX, UI or psychology), named and explained in a sentence, as [references/divergence.md](references/divergence.md) describes.
+
+Done when 8 concepts pass the spread check, every one still delivers the value from intake, and every one has its principle.
 
 ## 5. Build the canvas
 
-Copy [assets/canvas.html](assets/canvas.html) to `<challenge-slug>.html` outside the user's repo: the host's scratchpad if it has one, otherwise the system temp folder. If you must write inside the repo, tell the user the file is untracked. and fill it as [references/authoring.md](references/authoring.md) describes: the design stylesheet, one `<template>` and one `C8.option()` per solution, and a scripted demo for each when the user asked for demos.
+Copy [assets/canvas.html](assets/canvas.html) to `<challenge-slug>.html` outside the user's repo: the host's scratchpad if it has one, otherwise the system temp folder. If you must write inside the repo, tell the user the file is untracked. Fill it as [references/authoring.md](references/authoring.md) describes: the design stylesheet, one `<template>` and one `C8.option()` per solution, and a scripted demo for each when the user asked for demos.
 
 Per option card:
 - **Number and name**: a short, memorable name for the move ("Inline chips", "Command palette"), never "Option 3".
 - **One line**: what it does differently, in plain words.
 - **2 pros, 2 cons**: concrete and specific to this option, about what the user gains or pays (speed, clarity, discoverability, space, effort to build). "Clean look" and "modern" are not pros.
+- **UX badge**: the option's grounding principle, shown on hover next to the pros and cons.
 
 Done when all 8 previews render at the chosen fidelity, work by hand, and every demo (if any) plays through without console errors.
 
 ## 6. Check it, then show it
 
-When a browser tool is available, serve or open the file, read the console, press **Play all** when there are demos, try a few previews by hand, toggle dark mode and each size, and look at a screenshot. Fix what breaks.
+When a browser tool is available, serve or open the file, read the console, press **Play all** when there are demos, try a few previews by hand, toggle the theme, each size and each column count, and look at a screenshot. Fix what breaks.
 
 Then publish it as an Artifact when the host has the Artifact tool, following the host's own artifact rules. The Artifact host wraps pages in its own document, so publish `<challenge-slug>.artifact.html`: a copy with the `<!doctype>`, `<html>`, `<head>` and `<body>` tags removed (their contents stay). Regenerate it from the source file after every change and always publish that same path, so republishing keeps one URL. Without the Artifact tool, hand over the HTML file path and open it if you can.
 
 Done when the canvas is published (or the file is handed over) and you have seen it working. Without a browser, say plainly that it is unverified.
 
-## 7. Ask for the favorite
+## 7. Hand it over for review
 
-Ask with the host's question tool. This is the one place two questions go in a single call; without a question tool, ask both in one chat message:
-1. "Which one is your favorite?" Options: your three strongest, by number and name. The user can type any other number.
-2. "What next?" Options: another 8 on the favorite; combine two options; done.
+End with a short message, not a question: the canvas link, one line on how the 8 spread out, and an invitation to review it and ask for more ("Tell me which one to push further, what to combine, or what to change"). Don't use the question tool and don't offer buttons: people jump at offered options instead of exploring the canvas. When the challenge started from Figma, you may add that you can put a chosen option into a Figma frame.
 
-**More options** go into the same file, right after the last card, as one continuous list. There are no rounds, headings or dividers, and the numbering runs on (9–16, then 17–24, as long as the user keeps going). Each batch is 8 new options tagged with where they came from ("From #8"). They keep the favorite's core move and vary everything around it (see [references/divergence.md](references/divergence.md)). Republish to the same artifact. Then ask the two questions again.
+If the user has already said what they want next (for example "work on 5"), do that instead of handing over again.
+
+**Next iterations** go into the same file as a new section. `C8.iteration({ from: 5 })` starts Iteration 2: the shell carries #5 over as its first card, marks #5 in Iteration 1 as picked, and collapses earlier iterations. Add 8 new options after it, numbered on from the highest so far (9–16, then 17–24). They keep the picked option's core move and vary everything around it (see [references/divergence.md](references/divergence.md)). Use the number the user asks for if they give one; otherwise 8. To combine options, pass all of them: `C8.iteration({ from: [4, 7] })`. Republish to the same artifact, then hand it over again the same way.
