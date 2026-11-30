@@ -9,7 +9,7 @@ Each option has:
 - 2 pros and 2 cons
 - a live preview that demos itself on click and is usable afterward
 
-The canvas has a light/dark switch, x1 / x2 / x3 sizes, a column count that starts from the design's real size, Play all and Loop. Each option also carries a UX badge: hover it for the principle behind the idea. When you ask to push one option further, the next 8 arrive as a new iteration on the same canvas, starting from your pick, with earlier iterations collapsed.
+The canvas has a light/dark switch, x1 / x2 / x3 sizes, a column count that starts from the design's real size, Play all and Loop. Each option's description ends with a small UX badge: hover it for the principle behind the idea. Your size and column choice are remembered between iterations. When you ask to push one option further, the next 8 arrive as a new iteration on the same canvas, starting from your pick, with earlier iterations collapsed.
 
 ## Install
 
