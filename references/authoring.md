@@ -70,7 +70,7 @@ C8.option({
 });
 ```
 
-`n` is the number on the card and `opt-N` the template it reads. `ux` is the option's grounding principle: `name` and a one-sentence `description` of how this option applies it. The card shows a "UX" badge next to the pros and cons, and hovering it shows both.
+`n` is the number on the card and `opt-N` the template it reads. `ux` is the option's grounding principle: `name` and a one-sentence `description` of how this option applies it. The card shows a small "UX" badge at the end of the one-line description, and hovering or focusing it shows both.
 
 Omit `demo` when the user chose no demos in intake, or for an option with nothing to animate: the preview is simply live. When some options have demos, the ones without show "No motion"; when none do, the canvas hides Play all, Loop, the replay buttons and "No motion" entirely.
 
@@ -146,8 +146,9 @@ These are decided. Keep them when editing the shell, and don't rebuild them per 
 - **Theme.** A Light / Dark segmented control. With `themes: "light"` (no dark theme in the product) it starts in light; otherwise it starts on the device theme and follows it until the viewer picks one. The control is always there.
 - **Size.** x1 / x2 / x3 segmented control. It draws previews at 1×, 2× or 3×; with Auto columns, the grid drops columns to make room.
 - **Columns.** Auto · 1 · 2 · 3 · 4. Auto starts from the challenge's real size (see Stage sizes). A manual count is capped by what fits, so the canvas stays responsive.
+- **Remembered view.** The viewer's size and column choice are saved in their browser per canvas title, so republishing with a new iteration keeps the layout they picked.
 - **Play all and Loop.** Play all runs every demo; Loop replays them until it's turned off. Both hide when no option has a demo, as does every "No motion" tag.
-- **Iterations.** One section per iteration, collapsible, earlier ones collapsed; the picked option is marked in its iteration and carried into the next.
-- **Cards.** Number (hover: where it came from), name, an optional tag, a replay button (or "No motion"), one line, 2 pros (+) and 2 cons (−), and a UX badge (hover: the principle and how it applies). Cards in a row share one height. Names stay on one line and truncate, with the full name on hover.
+- **Iterations.** One section per iteration, collapsible, earlier ones collapsed; opening and closing animate (instantly under reduced motion). The picked option is marked in its iteration and carried into the next.
+- **Cards.** Number (hover: where it came from), name, an optional tag, a replay button (or "No motion"), one line, 2 pros (+) and 2 cons (−), and a UX badge at the end of the description (hover: the principle and how it applies). Cards in a row share one height. Names stay on one line and truncate, with the full name on hover.
 - **Click to play.** Clicking an idle preview, or focusing it and pressing Enter or Space, plays its demo with a fake cursor; the preview ignores the pointer while playing and is live afterward. Reduced motion shortens pauses and drops the press ripple.
 - **Footer.** "Stay creative, believe in your craft." over the credit "Crazy 8s skill by Matan Rosen" (linking to the author's LinkedIn) and "Get the skill on GitHub" (linking to the skill's repo). It stays on every canvas unless the user running the skill asks to remove it.
