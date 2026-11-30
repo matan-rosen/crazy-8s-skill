@@ -9,7 +9,7 @@ Each option has:
 - 2 pros and 2 cons
 - a live preview that demos itself on click and is usable afterward
 
-The canvas has a light/dark switch, x1 / x2 / x3 sizes, Play all and Loop. When you pick a favorite, the next 8 options build on it and keep stacking on the same canvas.
+The canvas has a light/dark switch, x1 / x2 / x3 sizes, a column count that starts from the design's real size, Play all and Loop. Each option also carries a UX badge: hover it for the principle behind the idea. When you ask to push one option further, the next 8 arrive as a new iteration on the same canvas, starting from your pick, with earlier iterations collapsed.
 
 ## Install
 
@@ -31,7 +31,7 @@ Canvases run in current Chrome, Edge and Safari, and Firefox 126 or later (they 
 4. **Diverge on paper**: 8 one-line concepts that pass a spread check.
 5. **Build** the canvas from `assets/canvas.html`.
 6. **Check and publish**: as a claude.ai Artifact when available, otherwise as a local HTML file.
-7. **Pick a favorite** and go again.
+7. **Review it** and ask for the next iteration when you're ready: "work on 5", "combine 2 and 6".
 
 ## Files
 
