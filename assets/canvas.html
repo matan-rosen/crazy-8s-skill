@@ -97,16 +97,19 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .c8-iter-h b { font-size: 15px; font-weight: 600; }
 .c8-iter-h span { color: var(--c8-muted); font-size: 13px; }
 .c8-iter-h .c8-iter-pick { margin-left: auto; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--c8-control); color: var(--c8-text); }
-.c8-iter > .c8-grid { padding-bottom: 8px; }
+.c8-iter-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .32s cubic-bezier(.4, 0, .2, 1); }
+.c8-iter-inner { min-height: 0; overflow: hidden; padding: 2px; margin: -2px; transition: opacity .24s ease; }
+.c8-iter[data-open="false"] .c8-iter-body { grid-template-rows: 0fr; }
+.c8-iter[data-open="false"] .c8-iter-inner { opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .32s; }
+.c8-iter .c8-grid { padding-bottom: 8px; }
+.c8-iters.c8-still .c8-iter-body, .c8-iters.c8-still .c8-iter-inner { transition: none; }
 .c8-card.is-picked { border-color: var(--c8-text); box-shadow: 0 0 0 1px var(--c8-text); }
 .c8-picked { flex: none; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--c8-control-on); color: var(--c8-control-on-text); }
 .c8-num[title] { cursor: help; }
-.c8-pcrow { display: flex; align-items: flex-start; gap: 12px; }
-.c8-pcrow .c8-pc { flex: 1; min-width: 0; }
-.c8-ux { position: relative; flex: none; margin-top: 4px; }
+.c8-ux { position: relative; display: inline-block; margin-left: 6px; vertical-align: 1px; line-height: 1; }
 .c8-ux-b { border: 1px solid var(--c8-border); background: var(--c8-card); color: var(--c8-muted); font: inherit; font-size: 11px; font-weight: 600; letter-spacing: .02em; padding: 1px 7px; border-radius: 999px; cursor: help; }
 .c8-ux-b:hover, .c8-ux-b:focus-visible { color: var(--c8-text); border-color: var(--c8-text); outline: none; }
-.c8-ux-pop { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; width: min(280px, 70vw); padding: 10px 12px; border-radius: 10px; background: var(--c8-control-on); color: var(--c8-control-on-text); font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgb(0 0 0 / .18); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s, transform .15s; }
+.c8-ux-pop { position: absolute; left: 0; bottom: calc(100% + 6px); text-align: left; z-index: 20; width: min(280px, 70vw); padding: 10px 12px; border-radius: 10px; background: var(--c8-control-on); color: var(--c8-control-on-text); font-size: 12px; line-height: 1.45; box-shadow: 0 8px 24px rgb(0 0 0 / .18); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .15s, transform .15s; }
 .c8-ux-pop b { display: block; font-size: 13px; margin-bottom: 2px; }
 .c8-ux:hover .c8-ux-pop, .c8-ux-b:focus-visible + .c8-ux-pop { opacity: 1; transform: none; }
 .c8-card { background: var(--c8-card); border: 1px solid var(--c8-border); border-radius: 12px; display: flex; flex-direction: column; }
@@ -148,6 +151,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .c8-bar-title { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .c8-iter-body, .c8-iter-inner, .c8-iter[data-open="false"] .c8-iter-inner { transition: none; }
   .c8-cursor { transition: opacity .2s; }
   .c8-cursor.is-press::after { animation: none; }
 }
@@ -474,6 +478,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     setState(card, "done");
   }
 
+  function placePop(ux, pop) {
+    const card = ux.closest(".c8-card").getBoundingClientRect();
+    const anchor = ux.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    const inset = 12;
+    let left = 0;
+    if (anchor.left + width > card.right - inset) left = card.right - inset - width - anchor.left;
+    if (anchor.left + left < card.left + inset) left = card.left + inset - anchor.left;
+    pop.style.left = Math.round(left) + "px";
+  }
+
   function renderCard(opt, iter) {
     const el = document.createElement("article");
     el.className = "c8-card";
@@ -538,9 +553,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     pc.className = "c8-pc";
     (opt.pros || []).forEach(t => { const li = document.createElement("li"); li.className = "pro"; li.textContent = t; pc.append(li); });
     (opt.cons || []).forEach(t => { const li = document.createElement("li"); li.className = "con"; li.textContent = t; pc.append(li); });
-    const pcrow = document.createElement("div");
-    pcrow.className = "c8-pcrow";
-    pcrow.append(pc);
     if (opt.ux && opt.ux.name) {
       const ux = document.createElement("span");
       ux.className = "c8-ux";
@@ -556,9 +568,11 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       b.textContent = opt.ux.name;
       pop.append(b, document.createTextNode(opt.ux.description || ""));
       ux.append(badge, pop);
-      pcrow.append(ux);
+      ux.addEventListener("pointerenter", () => placePop(ux, pop));
+      ux.addEventListener("focusin", () => placePop(ux, pop));
+      line.append(ux);
     }
-    body.append(name, line, pcrow);
+    body.append(name, line, pc);
     el.append(preview, body);
 
     const card = { opt, iter, picked, el, preview, title: h3, host: null, root: null, cursor, state: "idle", ctrl: null, setupCtrl: null, stage: null, lastWidth: 0 };
@@ -594,21 +608,29 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       fit(c);
     }));
     const host = document.getElementById("c8-iters");
+    host.classList.add("c8-still");
     const multi = iterations.length > 1;
     iterations.forEach((iter, i) => {
       const section = document.createElement("section");
       section.className = "c8-iter";
       section.id = "iteration-" + iter.n;
+      section.dataset.open = "true";
+      const bodyEl = document.createElement("div");
+      bodyEl.className = "c8-iter-body";
+      bodyEl.id = "iteration-" + iter.n + "-body";
+      const inner = document.createElement("div");
+      inner.className = "c8-iter-inner";
       const grid = document.createElement("div");
       grid.className = "c8-grid";
+      inner.append(grid);
+      bodyEl.append(inner);
       const s = { iter, section, grid, cards: [], head: null };
       if (multi) {
         const head = document.createElement("button");
         head.type = "button";
         head.className = "c8-iter-h";
         head.setAttribute("aria-expanded", "true");
-        head.setAttribute("aria-controls", "iteration-" + iter.n + "-grid");
-        grid.id = "iteration-" + iter.n + "-grid";
+        head.setAttribute("aria-controls", "iteration-" + iter.n + "-body");
         head.innerHTML = CHEVRON_SVG;
         const t = document.createElement("b");
         t.textContent = "Iteration " + iter.n;
@@ -622,11 +644,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
           pick.textContent = "Picked #" + nextFrom.join(", #");
           head.append(pick);
         }
-        head.addEventListener("click", () => setOpen(s, head.getAttribute("aria-expanded") !== "true"));
+        head.addEventListener("click", () => {
+          host.classList.remove("c8-still");
+          void host.offsetWidth;
+          setOpen(s, head.getAttribute("aria-expanded") !== "true");
+        });
         s.head = head;
         section.append(head);
       }
-      section.append(grid);
+      section.append(bodyEl);
       host.append(section);
       sections.push(s);
       const nextFrom = iterations[i + 1] ? iterations[i + 1].from : [];
@@ -652,28 +678,47 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       document.querySelectorAll(".c8-nomotion").forEach(t => t.remove());
     }
     applyTheme();
-    layout();
+    const saved = loadView();
+    setScale(saved.scale, false);
+    setCols(saved.cols, false);
+    requestAnimationFrame(() => requestAnimationFrame(() => host.classList.remove("c8-still")));
   }
 
   function setOpen(s, open) {
-    s.grid.hidden = !open;
+    s.section.dataset.open = String(open);
     if (s.head) s.head.setAttribute("aria-expanded", String(open));
     if (!open) s.cards.forEach(c => { if (c.state === "playing") { stop(c); setState(c, "done"); } });
-    else layout();
   }
 
-  const visibleCards = () => cards.filter(c => !c.el.closest(".c8-grid").hidden);
+  const visibleCards = () => cards.filter(c => c.el.closest(".c8-iter").dataset.open !== "false");
 
-  function setScale(s) {
+  const viewKey = () => "crazy8s:view:" + (config.title || document.title);
+
+  function loadView() {
+    try {
+      const v = JSON.parse(localStorage.getItem(viewKey()) || "{}");
+      return { scale: [1, 2, 3].includes(v.scale) ? v.scale : 1, cols: ["auto", "1", "2", "3", "4"].includes(v.cols) ? v.cols : "auto" };
+    } catch {
+      return { scale: 1, cols: "auto" };
+    }
+  }
+
+  function saveView() {
+    try { localStorage.setItem(viewKey(), JSON.stringify({ scale, cols })); } catch {}
+  }
+
+  function setScale(s, remember = true) {
     scale = s;
     document.querySelectorAll("#c8-scale button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.scale) === s)));
     layout();
+    if (remember) saveView();
   }
 
-  function setCols(c) {
+  function setCols(c, remember = true) {
     cols = c;
     document.querySelectorAll("#c8-cols button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cols === c)));
     layout();
+    if (remember) saveView();
   }
 
   document.querySelectorAll("#c8-theme button").forEach(b => b.addEventListener("click", () => { theme = b.dataset.themeChoice; applyTheme(); }));
