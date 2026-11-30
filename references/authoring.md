@@ -45,7 +45,8 @@ C8.init({
   kind: "Component",                     // display text: Component, Layout or Page
   description: "The search field used above tables and in pickers.",
   value: "Find a row in a long table in seconds.",
-  stage: { height: 220 },                // components: height only; layouts and pages add width
+  themes: "both",                        // "light" when the product has no dark theme
+  stage: { width: 360, height: 220 },    // the challenge's real size in px
 });
 
 C8.option({
@@ -54,6 +55,7 @@ C8.option({
   description: "Each term you type becomes a removable chip, so the filter stays readable.",
   pros: ["Shows every active filter at a glance", "Easy to undo one term"],
   cons: ["Grows wide with many terms", "Needs a delimiter users must learn"],
+  ux: { name: "Recognition over recall", description: "Terms stay on screen as chips, so nobody has to remember what they filtered by." },
   stage: { height: 260 },                // optional per-option override
   setup(root, { signal }) {
     const input = root.querySelector("input");
@@ -68,7 +70,7 @@ C8.option({
 });
 ```
 
-`n` is the number on the card and `opt-N` the template it reads.
+`n` is the number on the card and `opt-N` the template it reads. `ux` is the option's grounding principle: `name` and a one-sentence `description` of how this option applies it. The card shows a "UX" badge next to the pros and cons, and hovering it shows both.
 
 Omit `demo` when the user chose no demos in intake, or for an option with nothing to animate: the preview is simply live. When some options have demos, the ones without show "No motion"; when none do, the canvas hides Play all, Loop, the replay buttons and "No motion" entirely.
 
@@ -107,22 +109,32 @@ Drive the demo through the same listeners a person would trigger: click and type
 
 Good demos are 3–8 seconds, show the one moment that makes the option different, and end on its best state.
 
-## More options
+## Iterations
 
-Follow-up batches go into the same file, after the last option, as one continuous list: no headings, dividers or round labels. Numbering runs on (9–16, then 17–24, and so on). The favorite is already on the canvas, so each batch is 8 new options. `tag` puts a small muted label next to the name saying where an option came from: `"From #8"`, or `"From #4 + #7"` for a combination.
+Each later iteration starts with `C8.iteration()` in the `C8:DATA` script, followed by its options. Iteration 1 is implicit.
 
 ```js
-C8.option({ n: 9, name: "Cycle matches", tag: "From #8", … });
+C8.iteration({ from: 5 });                       // or { from: [4, 7] } to combine
+C8.option({ n: 9, name: "Cycle matches", … });   // 9–16, numbered on from the highest so far
 ```
 
-When a batch reuses the favorite's behavior, lift the favorite's `setup` into a shared helper in the `C8:DATA` script and build the new options on it, so they behave exactly like the favorite except for what they change.
+- The shell copies option #5 (template, setup and demo) to the start of the new iteration, so don't register it again.
+- #5 in the earlier iteration gets a "Picked" mark, and that iteration's header shows "Picked #5".
+- Hovering a card's number shows where it came from: "Carried over from Iteration 1, #5" on the copy, "Iteration 2, based on #5" on the new ones. Override it with `origin` on an option if needed.
+- Every iteration but the last starts collapsed; each header toggles its section. Play all and Loop only run cards in open sections.
+- With a single iteration there are no headers at all.
+
+When an iteration reuses the picked option's behavior, lift its `setup` into a shared helper in the `C8:DATA` script and build the new options on it, so they behave exactly like it except for what they change. `tag` still puts a small muted label next to a name, but the number's hover already says where an option came from.
 
 ## Stage sizes
 
-`stage` sets the preview's size in px, at x1.
+`stage` is the challenge's real size in px: `width` is the width it has in the product, `height` the room the preview needs at x1, including overlays such as a dropdown.
 
-- **Components: height only**, `{ height: 320 }`. The preview always renders at true size and its width follows the card, so resizing the window reflows the component instead of scaling it. Build component markup to stretch (`width: 100%`, flex), as it would in a real container. Leave enough height for overlays such as a dropdown.
-- **Layouts and pages: width and height**, usually `{ width: 1280, height: 800 }`. A fixed width keeps the product's real viewport, so the preview scales down to fit the card.
+- **Components** (`kind: "Component"`): the preview shows at true size and, when the card is wider, fills the card, so resizing reflows the component instead of scaling it. Build component markup to stretch (`width: 100%`, flex). If a card is narrower than the real width, the preview scales down to fit.
+- **Layouts and pages**: the preview keeps the real width and scales down to fit the card.
+- Set `stage.fill` to override either behavior.
+
+The column count starts from that size. **Auto** fits as many columns as show the real width at the current scale: a component at true size, a layout or page at no less than half size. It never goes above 4, and never makes a card narrower than 280px. A small field starts at 3–4 per row; a 1280px page at 1–2.
 
 ## What the shell already does
 
@@ -131,9 +143,11 @@ These are decided. Keep them when editing the shell, and don't rebuild them per 
 - **Blank canvas.** Neutral grays in the shell's own system font, with no brand. Only the previews carry a design.
 - **Header.** Kicker "Crazy 8s · <kind>", the challenge title, a one-paragraph description, and "Every option keeps:" followed by the value from intake.
 - **Sticky control bar.** Theme, size, Loop and Play all stay pinned while scrolling. Once the header scrolls away, the bar shows "Crazy 8s - <title>" on its left; on phone widths it shows only the controls.
-- **Theme.** A Light / Dark segmented control. It starts on the device theme and follows it until the viewer picks one.
-- **Size.** x1 / x2 / x3 segmented control. It draws previews at 1×, 2× or 3× and sets the minimum card width (360px, 640px, full width), so columns drop early as the window narrows.
+- **Theme.** A Light / Dark segmented control. With `themes: "light"` (no dark theme in the product) it starts in light; otherwise it starts on the device theme and follows it until the viewer picks one. The control is always there.
+- **Size.** x1 / x2 / x3 segmented control. It draws previews at 1×, 2× or 3×; with Auto columns, the grid drops columns to make room.
+- **Columns.** Auto · 1 · 2 · 3 · 4. Auto starts from the challenge's real size (see Stage sizes). A manual count is capped by what fits, so the canvas stays responsive.
 - **Play all and Loop.** Play all runs every demo; Loop replays them until it's turned off. Both hide when no option has a demo, as does every "No motion" tag.
-- **Cards.** Number, name, an optional tag, a replay button (or "No motion"), one line, 2 pros (+) and 2 cons (−). Cards in a row share one height. Names stay on one line and truncate, with the full name on hover.
+- **Iterations.** One section per iteration, collapsible, earlier ones collapsed; the picked option is marked in its iteration and carried into the next.
+- **Cards.** Number (hover: where it came from), name, an optional tag, a replay button (or "No motion"), one line, 2 pros (+) and 2 cons (−), and a UX badge (hover: the principle and how it applies). Cards in a row share one height. Names stay on one line and truncate, with the full name on hover.
 - **Click to play.** Clicking an idle preview, or focusing it and pressing Enter or Space, plays its demo with a fake cursor; the preview ignores the pointer while playing and is live afterward. Reduced motion shortens pauses and drops the press ripple.
 - **Footer.** "Stay creative, believe in your craft." over the credit "Crazy 8s skill by Matan Rosen" (linking to the author's LinkedIn) and "Get the skill on GitHub" (linking to the skill's repo). It stays on every canvas unless the user running the skill asks to remove it.
