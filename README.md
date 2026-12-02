@@ -4,15 +4,15 @@ A Claude Code skill for design exploration. Describe a design challenge (a compo
 
 ![A typed prompt, "Hi Claude, run the Crazy 8s skill", turns one button into a grid of 8 different takes on it](assets/demo.png)
 
-## Why I built it
+## Why you need this
 
-Every time technology takes a big leap, we get a little drunk on it. With AI, designers can produce more work, faster, than ever before. But somewhere in the rush we started forgetting the core of our craft: we take the first thing the AI offers and roll with it.
+AI made us fast. We can produce more work, faster, than ever before. But somewhere in the rush we started forgetting the core of our craft: we take the first thing the AI offers and roll with it.
 
-The first offer is rarely the best one. When Wharton researchers studied AI-generated product ideas, they found them less novel and less diverse than human ones, and found that generating more ideas steadily covers more of the idea space. One answer, however polished, is one point in that space.
+The first offer is rarely the best one. It's the most obvious one. Good design comes from seeing many options side by side and choosing one on purpose.
 
-Crazy 8s is the old fix for this. You fold a sheet of paper three times, open it to eight boxes, and sketch eight answers to the same problem, about a minute each. The first two come easy. By the fifth you've run out of obvious ideas and start finding the interesting ones. And you don't fall in love with idea number one, because you've already seen seven others.
+Crazy 8s is the old fix. Fold a sheet of paper three times, open it to eight boxes, and sketch eight answers to the same problem, a minute each. The first two come easy. By the fifth you've run out of obvious ideas and start finding the interesting ones. And you don't fall in love with idea number one, because you've already seen seven others.
 
-This skill brings that habit back into AI-assisted design, for anything from a single switch to a full screen. Instead of asking Claude for an answer, you ask for eight. Each one moves along a different axis while keeping the same value for the user, and each comes with what it does well, where it breaks, and the design principle behind it, so you can explain the decision to others. Then you pick one, or mix two, and push it further.
+This skill brings that habit back. Instead of asking Claude for an answer, ask for eight. Each takes a different direction while keeping the same value for your users, and each tells you what it does well, where it breaks, and the principle behind it, so you can explain your choice. Pick one, mix two, push it further.
 
 The AI does the sketching. You still do the choosing.
 
