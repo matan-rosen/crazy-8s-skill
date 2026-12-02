@@ -1,6 +1,6 @@
 # Intake
 
-Six questions, asked **one at a time**, each with 2–4 options. Wait for each answer before writing the next question: an answer often changes what the next one should offer.
+Five questions, six for a flow, asked **one at a time**, each with 2–4 options. Wait for each answer before writing the next question: an answer often changes what the next one should offer.
 
 Use the host's question tool (in Claude Code, `AskUserQuestion` with one question per call). Without one, ask in chat with numbered options and "or tell me something else".
 
@@ -11,9 +11,9 @@ Every question and every option is written for the challenge on the table. Optio
 - Put your best guess first and mark it "(Recommended)".
 - Give each option a one-line description that says what choosing it changes in the 8 solutions.
 - When the conversation already answers a question, turn it into a confirmation: the known answer as the first option, one or two plausible corrections after it.
-- When the conversation already answers four or more of the six, confirm them together in one message and ask only the rest one at a time.
+- When the conversation already answers most of them, confirm those together in one message and ask only the rest one at a time.
 
-## The six questions
+## The questions
 
 ### 1. The original
 
@@ -33,11 +33,20 @@ What may not change, and what is open. Options are real constraints you saw: the
 
 *Example:* "What has to stay as is?" → fits the current 40px toolbar slot · same filtering API, UI is free · nothing, the whole pattern is open.
 
-### 4. The range
+### 4. How far to go
 
-How far the 7 new options may travel from the original. Options are phrased with this challenge's own extremes.
+How far the 7 new options may depart from the original design and from the design system. Ask it in plain words: "How far should the 7 new options depart from the original [thing] and from your design system?" Four levels; the descriptions name what each means for this challenge:
 
-*Example:* "How wild should the 8 be?" → refinements of a text field (shape, chips, suggestions) · a mix, up to replacing typing with picking · anything that finds the row, including no search field at all.
+- **Stay close**: same components and tokens; only the flow and arrangement change.
+- **Some departure**: mostly the design system, with a few new patterns where they earn it.
+- **Go far**: ignore the design system where an idea needs it.
+- **Anything goes**: including no [thing] at all, as long as the value holds.
+
+Recommend Stay close or Some departure for a component in an existing product, and Go far for a new layout or page. When there is no design system, the question is only about the original.
+
+The answer is the canvas's `reach`, shown in its header. It carries over to every iteration until the user changes it in a request ("work on 5, stay closer"); never ask it again as a question.
+
+*Example:* "How far should the 7 new options depart from the search field and from your design system?" → Stay close: the same input and chips, new ways to arrange them · Some departure: a picker or a command bar built from existing parts · Go far: new patterns where they help · Anything goes: including finding the row with no search field at all.
 
 ### 5. Fidelity
 
@@ -53,15 +62,17 @@ Mark the recommendation by type: High for a component, Mid for a layout, Low for
 
 What each level means in practice is in [fidelity.md](fidelity.md).
 
-### 6. Demos
+### 6. Demos (flows only)
 
-Whether each preview gets an automatic, scripted demo, traded against time. Fixed options; only the descriptions change, naming the moment this challenge's demos would show.
+Ask this only when the challenge is a flow: several steps or screens in a row. Components, layouts and pages skip it and get no demos; their previews are live, and people try them by hand.
 
-- **Automatic demos (Recommended)**: clicking a preview plays a short scripted demo with a fake cursor, and Play all and Loop run every demo at once. Previews stay usable by hand afterward. Takes more time.
-- **No demos**: previews are live from the start, and the viewer tries each one by hand. Faster.
+For a flow, ask whether each one plays through on its own. Two options, neither marked recommended; only the descriptions change, naming the steps this flow's demos would show.
 
-*Example:* "Should the 8 Searchbox previews demo themselves?" → Automatic demos: each one types "pay" and narrows the list on click · No demos: you type into each one yourself.
+- **Demo each flow**: a play button on each card runs the steps with a fake cursor, and Play all runs them together. The preview stays usable by hand. Takes more time.
+- **No demos**: you step through each flow by hand. Faster.
+
+*Example:* "Should each checkout flow play through on its own?" → Demo each flow: the cursor adds an item, opens the cart and pays · No demos: you click through each one yourself.
 
 ## Done when
 
-You hold six answers and can say, in one sentence each: what the original is, the value every option keeps, what's fixed, how far to go, at what fidelity, and whether previews demo themselves.
+You hold five answers, or six for a flow, and can say, in one sentence each: what the original is, the value every option keeps, what's fixed, how far to go, at what fidelity, and, for a flow, whether it demos itself.

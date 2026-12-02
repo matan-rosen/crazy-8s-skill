@@ -1,6 +1,6 @@
 # Fidelity
 
-The user picks the level in intake question 5, and whether there are demos in question 6. The canvas around the previews never changes; only the previews do. With demos on, each level's demo is described below; with demos off, skip them and make every preview work by hand.
+The user picks the level in intake question 5 and, for a flow, whether there are demos in question 6. The canvas around the previews never changes; only the previews do. With demos on, each level's demo is described below; with demos off, skip them and make every preview work by hand.
 
 ## High fidelity
 
@@ -9,9 +9,9 @@ The previews look like the real product.
 - Tokens from the source: exact colors, font family, sizes, weights, line heights, spacing, radii, borders, shadows, motion durations and easings.
 - Geometry from the code, not from eyeballing: read the style files and resolve each class or variable to its value.
 - Icons copied from the project's icon set as inline SVG. When there is no icon set, use simple, consistent 1.5px-stroke icons and say so in the description.
-- Real states the demo passes through: hover, focus, filled, loading, empty, error — whatever the challenge touches.
+- Real states: hover, focus, filled, loading, empty, error — whatever the challenge touches.
 - Real content: plausible labels and data from the product's domain, never lorem ipsum.
-- Demos walk through the real states, and previews work by hand once the demo ends.
+- Previews work by hand through those states; a flow's demo walks through them.
 
 **Layouts and pages:** the regions the challenge is about are high fidelity as above. The surrounding shell, nav and secondary content use real structure and real neutral tokens, with content as blocks and short real labels.
 
