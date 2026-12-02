@@ -2,6 +2,8 @@
 
 A Claude Code skill for design exploration. Describe a design challenge (a component, a layout or a full page), say "crazy 8s", and Claude builds one interactive canvas with 8 solutions: your original plus 7 that are different in kind, all delivering the same value to the end user.
 
+![A typed prompt, "Hi Claude, run the Crazy 8s skill", turns one button into a grid of 8 different takes on it](assets/demo.png)
+
 Each option has:
 
 - a number and a short name
