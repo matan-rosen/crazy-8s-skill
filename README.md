@@ -4,12 +4,26 @@ A Claude Code skill for design exploration. Describe a design challenge (a compo
 
 ![A typed prompt, "Hi Claude, run the Crazy 8s skill", turns one button into a grid of 8 different takes on it](assets/demo.png)
 
+## Why I built it
+
+Every time technology takes a big leap, we get a little drunk on it. With AI, designers can produce more work, faster, than ever before. But somewhere in the rush we started forgetting the core of our craft: we take the first thing the AI offers and roll with it.
+
+The first offer is rarely the best one. When Wharton researchers studied AI-generated product ideas, they found them less novel and less diverse than human ones, and found that generating more ideas steadily covers more of the idea space. One answer, however polished, is one point in that space.
+
+Crazy 8s is the old fix for this. You fold a sheet of paper three times, open it to eight boxes, and sketch eight answers to the same problem, about a minute each. The first two come easy. By the fifth you've run out of obvious ideas and start finding the interesting ones. And you don't fall in love with idea number one, because you've already seen seven others.
+
+This skill brings that habit back into AI-assisted design, for anything from a single switch to a full screen. Instead of asking Claude for an answer, you ask for eight. Each one moves along a different axis while keeping the same value for the user, and each comes with what it does well, where it breaks, and the design principle behind it, so you can explain the decision to others. Then you pick one, or mix two, and push it further.
+
+The AI does the sketching. You still do the choosing.
+
+## What you get
+
 Each option has:
 
 - a number and a short name
 - a one-line description
 - 2 pros and 2 cons
-- a live preview that demos itself on click and is usable afterward
+- a live preview you can use, with an optional scripted demo on click
 
 The canvas has a light/dark switch, x1 / x2 / x3 sizes, a column count that starts from the design's real size, Play all and Loop. Each option's description ends with a small UX badge: hover it for the principle behind the idea. Your size and column choice are remembered between iterations. When you ask to push one option further, the next 8 arrive as a new iteration on the same canvas, starting from your pick, with earlier iterations collapsed.
 
