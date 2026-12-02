@@ -73,6 +73,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .c8-desc { margin: 0; color: var(--c8-muted); }
 .c8-value { margin: 6px 0 0; }
 .c8-value b { font-weight: 600; }
+.c8-reach { margin: 2px 0 0; color: var(--c8-muted); }
 .c8-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .c8-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-size: 13px; color: var(--c8-muted); }
 .c8-switch input { position: absolute; opacity: 0; pointer-events: none; }
@@ -116,12 +117,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .c8-card > .c8-preview { border-radius: 11px 11px 0 0; }
 .c8-preview { position: relative; background: var(--c8-preview); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 16px; }
 .c8-host { display: block; flex: none; }
-.c8-card[data-state="idle"][data-demo] .c8-preview { cursor: pointer; }
 .c8-card[data-state="playing"] .c8-host { pointer-events: none; }
-.c8-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgb(0 0 0 / .72); color: #fff; opacity: 0; transition: opacity .15s; pointer-events: none; white-space: nowrap; }
-.c8-card[data-state="idle"][data-demo] .c8-preview:hover .c8-hint { opacity: 1; }
-.c8-card[data-state="idle"][data-demo] .c8-preview:focus-visible .c8-hint { opacity: 1; }
-.c8-preview:focus-visible { outline: 2px solid var(--c8-text); outline-offset: -2px; }
 .c8-cursor { position: absolute; left: 0; top: 0; width: 18px; height: 18px; pointer-events: none; opacity: 0; z-index: 5; transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1), opacity .2s; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .35)); }
 .c8-cursor.is-on { opacity: 1; }
 .c8-cursor::after { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: rgb(59 130 246 / .45); transform: scale(0); }
@@ -165,6 +161,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       <h1 class="c8-title" id="c8-title"></h1>
       <p class="c8-desc" id="c8-desc"></p>
       <p class="c8-value" id="c8-value" hidden><b>Every option keeps:</b> <span></span></p>
+      <p class="c8-reach" id="c8-reach" hidden></p>
     </div>
   </header>
   <div class="c8-bar" id="c8-bar">
@@ -210,7 +207,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 <script>
 (() => {
   const CURSOR_SVG = '<svg viewBox="0 0 18 18" width="18" height="18"><path d="M2 1.5v13.2c0 .4.5.6.8.3l3.4-3.3 2.3 5.2c.1.3.5.4.8.3l1.7-.8c.3-.1.4-.5.3-.8L9 10.5h4.6c.4 0 .6-.5.3-.8L2.8 1.2c-.3-.3-.8-.1-.8.3Z" fill="#111" stroke="#fff" stroke-width="1.2"/></svg>';
-  const REPLAY_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg>';
+  const PLAY_SVG = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8c0 .6.7 1 1.2.6l8.1-5.4c.5-.3.5-1 0-1.3L5.7 2c-.5-.3-1.2 0-1.2.6Z"/></svg>';
   const motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = motionQuery.matches;
   motionQuery.addEventListener("change", e => { reduced = e.matches; });
@@ -218,14 +215,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   const GAP = 16;
   const MIN_CARD = 280;
   const MIN_PAGE_ZOOM = 0.5;
-  const config = { title: "", description: "", value: "", kind: "", themes: "both", stage: { height: 240 } };
-  const iterations = [{ n: 1, from: [], note: "", options: [] }];
+  const config = { title: "", description: "", value: "", reach: "", kind: "", themes: "both", stage: { height: 240 } };
+  const iterations = [{ n: 1, from: [], note: "", reach: "", options: [] }];
   const cards = [];
   const sections = [];
   let scale = 1;
   let cols = "auto";
   let loop = false;
   let theme = null;
+  let picked = false;
 
   class Aborted extends Error {}
 
@@ -268,7 +266,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const width = grid.clientWidth;
     if (!width) return 1;
     const maxFit = Math.max(1, Math.min(4, Math.floor((width + GAP) / (MIN_CARD + GAP))));
-    if (cols !== "auto") return Math.min(Number(cols), maxFit);
+    if (cols !== "auto") return Number(cols);
     const real = Math.max(...opts.map(o => stageOf(o).width || 0));
     if (!real) return Math.min(3, maxFit);
     const fixed = opts.some(o => stageOf(o).width && !stageOf(o).fill);
@@ -496,18 +494,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (opt.demo) el.dataset.demo = "";
     const preview = document.createElement("div");
     preview.className = "c8-preview";
-    if (opt.demo) {
-      preview.tabIndex = 0;
-      preview.setAttribute("role", "button");
-      preview.setAttribute("aria-label", "Play the demo of option " + opt.n);
-    }
     const cursor = document.createElement("div");
     cursor.className = "c8-cursor";
     cursor.innerHTML = CURSOR_SVG;
-    const hint = document.createElement("div");
-    hint.className = "c8-hint";
-    hint.textContent = "Click to play";
-    preview.append(cursor, hint);
+    preview.append(cursor);
 
     const body = document.createElement("div");
     body.className = "c8-body";
@@ -536,9 +526,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       const replay = document.createElement("button");
       replay.type = "button";
       replay.className = "c8-replay";
-      replay.title = "Replay";
-      replay.setAttribute("aria-label", "Replay option " + opt.n);
-      replay.innerHTML = REPLAY_SVG;
+      replay.title = "Play demo";
+      replay.setAttribute("aria-label", "Play the demo of option " + opt.n);
+      replay.innerHTML = PLAY_SVG;
       name.append(replay);
     } else {
       const tag = document.createElement("span");
@@ -576,12 +566,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     el.append(preview, body);
 
     const card = { opt, iter, picked, el, preview, title: h3, host: null, root: null, cursor, state: "idle", ctrl: null, setupCtrl: null, stage: null, lastWidth: 0 };
-    preview.addEventListener("click", () => { if (card.state === "idle") run(card, true); });
-    preview.addEventListener("keydown", e => {
-      if (e.target !== preview || (e.key !== "Enter" && e.key !== " ") || card.state === "playing") return;
-      e.preventDefault();
-      run(card, true);
-    });
     const replayBtn = el.querySelector(".c8-replay");
     if (replayBtn) replayBtn.addEventListener("click", () => run(card, true));
     return card;
@@ -595,6 +579,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     const bar = document.getElementById("c8-bar");
     new IntersectionObserver(([e]) => bar.classList.toggle("is-stuck", !e.isIntersecting)).observe(document.querySelector(".c8-head"));
     document.getElementById("c8-desc").textContent = config.description;
+    const reachNow = iterations[iterations.length - 1].reach || config.reach;
+    if (reachNow) {
+      const r = document.getElementById("c8-reach");
+      r.hidden = false;
+      r.textContent = "How far: " + reachNow;
+    }
     if (config.value) {
       const v = document.getElementById("c8-value");
       v.hidden = false;
@@ -635,7 +625,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
         const t = document.createElement("b");
         t.textContent = "Iteration " + iter.n;
         const note = document.createElement("span");
-        note.textContent = iter.note || (iter.from.length ? "Based on #" + iter.from.join(" + #") : iter.options.length + " options");
+        const reach = iter.reach || config.reach;
+        note.textContent = (iter.note || (iter.from.length ? "Based on #" + iter.from.join(" + #") : iter.options.length + " options")) + (reach ? " · " + reach : "");
         head.append(t, note);
         const nextFrom = iterations[i + 1] ? iterations[i + 1].from : [];
         if (nextFrom.length) {
@@ -677,8 +668,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
       document.getElementById("c8-loop-wrap").hidden = true;
       document.querySelectorAll(".c8-nomotion").forEach(t => t.remove());
     }
-    applyTheme();
     const saved = loadView();
+    if (saved.theme) { theme = saved.theme; picked = true; }
+    applyTheme();
     setScale(saved.scale, false);
     setCols(saved.cols, false);
     requestAnimationFrame(() => requestAnimationFrame(() => host.classList.remove("c8-still")));
@@ -697,18 +689,23 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   function loadView() {
     try {
       const v = JSON.parse(localStorage.getItem(viewKey()) || "{}");
-      return { scale: [1, 2, 3].includes(v.scale) ? v.scale : 1, cols: ["auto", "1", "2", "3", "4"].includes(v.cols) ? v.cols : "auto" };
+      return {
+        scale: [1, 2, 3].includes(v.scale) ? v.scale : 1,
+        cols: ["auto", "1", "2", "3", "4"].includes(v.cols) ? v.cols : "auto",
+        theme: ["light", "dark"].includes(v.theme) ? v.theme : null,
+      };
     } catch {
-      return { scale: 1, cols: "auto" };
+      return { scale: 1, cols: "auto", theme: null };
     }
   }
 
   function saveView() {
-    try { localStorage.setItem(viewKey(), JSON.stringify({ scale, cols })); } catch {}
+    try { localStorage.setItem(viewKey(), JSON.stringify({ scale, cols, theme: picked ? theme : null })); } catch {}
   }
 
   function setScale(s, remember = true) {
     scale = s;
+    if (remember && s > 1 && cols !== "auto") setCols("auto", false);
     document.querySelectorAll("#c8-scale button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.scale) === s)));
     layout();
     if (remember) saveView();
@@ -721,7 +718,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     if (remember) saveView();
   }
 
-  document.querySelectorAll("#c8-theme button").forEach(b => b.addEventListener("click", () => { theme = b.dataset.themeChoice; applyTheme(); }));
+  document.querySelectorAll("#c8-theme button").forEach(b => b.addEventListener("click", () => { theme = b.dataset.themeChoice; picked = true; applyTheme(); saveView(); }));
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
   document.querySelectorAll("#c8-scale button").forEach(b => b.addEventListener("click", () => setScale(Number(b.dataset.scale))));
   document.querySelectorAll("#c8-cols button").forEach(b => b.addEventListener("click", () => setCols(b.dataset.cols)));
@@ -738,7 +735,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
     iteration(it = {}) {
       const from = [].concat(it.from || []);
       const prev = iterations[iterations.length - 1];
-      const iter = { n: iterations.length + 1, from, note: it.note || "", options: [] };
+      const iter = { n: iterations.length + 1, from, note: it.note || "", reach: it.reach || prev.reach || config.reach, options: [] };
       for (const n of from) {
         const source = allOptions().filter(o => o.n === n).pop();
         if (source) iter.options.push({ ...source, carried: true, origin: "Carried over from Iteration " + prev.n + ", #" + n });

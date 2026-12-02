@@ -30,7 +30,11 @@ Write 8 one-liners before any code:
 - No two new options share the same **primary** axis value. Two "overlay" options are allowed only if they differ on interaction model and who acts.
 - At least one option changes **function**, not just UI: it reaches the value by a different route (the system does it, the task is removed, it moves earlier or later in the flow).
 - Every option still delivers the value from intake. Name how, in a few words, next to each one-liner.
-- The range answer from intake sets the spread: "refinements" keeps all 8 recognizable as the same component; "anything" needs at least two options a stakeholder would call surprising.
+- The "how far" answer from intake sets the spread:
+  - **Stay close**: options reuse the existing components and tokens and differ in flow, arrangement and behavior.
+  - **Some departure**: at most two options introduce a pattern the design system doesn't have.
+  - **Go far**: at least two options break from the design system where the idea needs it.
+  - **Anything goes**: at least two options a stakeholder would call surprising, including ones that remove the UI altogether.
 
 Swap any option that fails, then re-run the check.
 
@@ -48,4 +52,4 @@ The picked option is carried into the new iteration as its first card, and stays
 - vary its secondary axes, edge cases, states and details: empty, error, many items, first-time use, touch, keyboard path;
 - may borrow the strongest part of another option on the canvas ("#4 with #7's suggestions").
 
-The spread check still applies, measured against the favorite instead of the original. When the user asks to combine two options, both are carried over and the 8 explore different mixes of them.
+The spread check still applies, measured against the favorite instead of the original, at the iteration's own "how far" setting: the previous one unless the user's request changes it. When the user asks to combine two options, both are carried over and the 8 explore different mixes of them.
